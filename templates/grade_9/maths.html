@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bank - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --background-beige: #F5E6CA;
+            --accent-green: #2563EB;
+            --text-dark: #2C3E50;
+            --button-hover: #219651;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-right: 3px solid var(--accent-green);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .question {
+            margin: 1.5rem 0;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option {
+            background: rgba(44, 62, 80, 0.05);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .submit-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: block;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--button-hover);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <ul class="nav-list">
+            <li class="nav-item" onclick="location.href='index.html'">🏠 Home</li>
+            <li class="nav-item" onclick="location.href='grade tracker.html'">📊 Grade Dashboard</li>
+            <li class="nav-item" onclick="location.href='syllabus.html'">📚 Textbooks</li>
+            <li class="nav-item" onclick="location.href='quiz.html'">📝 Quiz Bank</li>
+            <li class="nav-item" onclick="location.href='ai tutor.html'">🤖 AI Assistant</li>
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <h1>Quiz Bank</h1>
+
+        <div id="quiz">
+            <p class="question" id="question">Question goes here...</p>
+            <ul class="options" id="options">
+            </ul>
+            <button class="submit-btn" onclick="loadNextQuestion()">Next Question</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const quizData = [
+            {
+                "question": "The imaginary part of the complex number 3 + 4i is:",
+                "options": ["3", "4", "4i", "7"],
+                "answer": "4"
+            },
+            {
+                "question": "The conjugate of the complex number -2 + 5i is:",
+                "options": ["-2 - 5i", "2 + 5i", "-5 + 2i", "2 - 5i"],
+                "answer": "2 - 5i"
+            },
+            {
+                "question": "The modulus of the complex number 6 - 8i is:",
+                "options": ["10", "14", "√10", "2"],
+                "answer": "10"
+            },
+            {
+                "question": "The argument (or angle) of the complex number 1 + i is:",
+                "options": ["π/4", "π/2", "3π/4", "π"],
+                "answer": "π/4"
+            },
+            {
+                "question": "(2 + i)(3 - 2i) simplifies to:",
+                "options": ["8 + i", "4 + 7i", "8 - 7i", "4 - i"],
+                "answer": "8 - 7i"
+            },
+            {
+                "question": "i^2023 is equal to:",
+                "options": ["i", "-i", "1", "-1"],
+                "answer": "i"
+            },
+            {
+                "question": "The polar form of the complex number -1 + √3i is:",
+                "options": ["2(cos(2π/3) + isin(2π/3))", "2(cos(π/3) + isin(π/3))", "2(cos(4π/3) + isin(4π/3))", "cos(2π/3) + isin(2π/3)"],
+                "answer": "2(cos(2π/3) + isin(2π/3))"
+            },
+            {
+                "question": "If z = 2 + 3i, then |z|^2 is:",
+                "options": ["13", "√13", "4 + 9i", "5"],
+                "answer": "13"
+            },
+            {
+                "question": "The multiplicative inverse of 2 + i is:",
+                "options": ["2 - i", "(2 - i)/5", "(2 + i)/5", "2 + i"],
+                "answer": "(2 - i)/5"
+            },
+            {
+                "question": "The complex number z = x + iy is purely imaginary if:",
+                "options": ["x = 0", "y = 0", "x = y", "x = -y"],
+                "answer": "x = 0"
+            },{
+                "question": "The distance between the points (2, 3) and (5, 7) is:",
+                "options": ["5", "√25", "√13", "13"],
+                "answer": "√13"
+            },
+            {
+                "question": "The midpoint of the line segment joining (1, 4) and (5, 2) is:",
+                "options": ["(3, 3)", "(2, 1)", "(6, 6)", "(4, 6)"],
+                "answer": "(3, 3)"
+            },
+            {
+                "question": "The slope of the line passing through (2, 5) and (4, 9) is:",
+                "options": ["2", "1/2", "-2", "-1/2"],
+                "answer": "2"
+            },
+            {
+                "question": "The equation of the line with slope 3 and y-intercept 2 is:",
+                "options": ["y = 3x + 2", "y = 2x + 3", "3y = x + 2", "2y = x + 3"],
+                "answer": "y = 3x + 2"
+            },
+            {
+                "question": "The lines y = 2x + 1 and y = mx - 3 are perpendicular if m is:",
+                "options": ["2", "-2", "1/2", "-1/2"],
+                "answer": "-1/2"
+            },
+            {
+                "question": "The equation of the circle with center (2, -3) and radius 4 is:",
+                "options": ["(x - 2)^2 + (y + 3)^2 = 16", "(x + 2)^2 + (y - 3)^2 = 16", "(x - 2)^2 + (y + 3)^2 = 4", "(x + 2)^2 + (y - 3)^2 = 4"],
+                "answer": "(x - 2)^2 + (y + 3)^2 = 16"
+            },
+            {
+                "question": "The x-intercept of the line 2x + 3y = 6 is:",
+                "options": ["2", "3", "0", "6"],
+                "answer": "3"
+            },
+            {
+                "question": "The area of the triangle with vertices (0, 0), (4, 0), and (0, 3) is:",
+                "options": ["6", "12", "4", "3"],
+                "answer": "6"
+            },
+            {
+                "question": "The distance of the point (3, 4) from the origin is:",
+                "options": ["5", "7", "√7", "25"],
+                "answer": "5"
+            },
+            {
+                "question": "The equation of the line parallel to y = 2x + 5 and passing through (1, 1) is:",
+                "options": ["y = 2x - 1", "y = 2x + 5", "y = x + 1", "y = -2x + 3"],
+                "answer": "y = 2x - 1"
+            }
+
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            const questionEl = document.getElementById("question");
+            const optionsEl = document.getElementById("options");
+
+            const currentQuiz = quizData[currentQuestion];
+
+            questionEl.textContent = currentQuiz.question;
+            optionsEl.innerHTML = "";
+
+            currentQuiz.options.forEach(option => {
+                const li = document.createElement("li");
+                li.classList.add("option");
+                li.textContent = option;
+                li.onclick = () => selectOption(li);
+                optionsEl.appendChild(li);
+            });
+        }
+
+        function selectOption(selectedOption) {
+            const options = document.querySelectorAll(".option");
+            options.forEach(option => option.style.background = "rgba(44, 62, 80, 0.05)");
+            selectedOption.style.background = "var(--accent-green)";
+            selectedOption.style.color = "white";
+
+            if (selectedOption.textContent === quizData[currentQuestion].answer) {
+                score++;
+            }
+        }
+
+        function loadNextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuiz();
+            } else {
+                alert(`Score is ${score}/${quizData.length}`);
+                document.getElementById("quiz").style.display = "none";
+            }
+        }
+
+        loadQuiz();
+    </script>
+</body>
+
+</html>
+
+</html>

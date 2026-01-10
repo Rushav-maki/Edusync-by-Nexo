@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bank - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --background-beige: #F5E6CA;
+            --accent-green: #2563EB;
+            --text-dark: #2C3E50;
+            --button-hover: #219651;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-right: 3px solid var(--accent-green);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .question {
+            margin: 1.5rem 0;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option {
+            background: rgba(44, 62, 80, 0.05);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .submit-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: block;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--button-hover);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <ul class="nav-list">
+            <li class="nav-item" onclick="location.href='index.html'">🏠 Home</li>
+            <li class="nav-item" onclick="location.href='grade tracker.html'">📊 Grade Dashboard</li>
+            <li class="nav-item" onclick="location.href='syllabus.html'">📚 Textbooks</li>
+            <li class="nav-item" onclick="location.href='quiz.html'">📝 Quiz Bank</li>
+            <li class="nav-item" onclick="location.href='ai tutor.html'">🤖 AI Assistant</li>
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <h1>Quiz Bank</h1>
+
+        <div id="quiz">
+            <p class="question" id="question">Question goes here...</p>
+            <ul class="options" id="options">
+            </ul>
+            <button class="submit-btn" onclick="loadNextQuestion()">Next Question</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const quizData = [
+            {
+                "question": "Which of these is NOT a genre Shakespeare commonly wrote in?",
+                "options": ["Tragedy", "Comedy", "Epic Poem", "History"],
+                "answer": "Epic Poem"
+            },
+            {
+                "question": "What is the name of the famous theatre most closely associated with Shakespeare?",
+                "options": ["The Globe", "The Coliseum", "The Parthenon", "The Lyceum"],
+                "answer": "The Globe"
+            },
+            {
+                "question": "Which of Shakespeare's plays features the famous 'To be or not to be' soliloquy?",
+                "options": ["Macbeth", "Hamlet", "Romeo and Juliet", "King Lear"],
+                "answer": "Hamlet"
+            },
+            {
+                "question": "Which of these is a Shakespearean sonnet characteristic?",
+                "options": ["10 lines, rhyming AABB CCDD EE", "14 lines, rhyming ABAB CDCD EFEF GG", "12 lines, rhyming AABB CCDD EE", "16 lines, rhyming AABB CCDD EEFF"],
+                "answer": "14 lines, rhyming ABAB CDCD EFEF GG"
+            },
+            {
+                "question": "What is iambic pentameter?",
+                "options": ["A type of stage direction", "A line of verse with ten syllables, alternating unstressed and stressed", "A type of comedic character", "A rhyming pattern"],
+                "answer": "A line of verse with ten syllables, alternating unstressed and stressed"
+            },
+            {
+                "question": "Which of these is a Shakespearean tragedy?",
+                "options": ["A Midsummer Night's Dream", "Twelfth Night", "Othello", "The Taming of the Shrew"],
+                "answer": "Othello"
+            },
+            {
+                "question": "Which of these is a Shakespearean comedy?",
+                "options": ["Romeo and Juliet", "Macbeth", "Much Ado About Nothing", "Julius Caesar"],
+                "answer": "Much Ado About Nothing"
+            },
+            {
+                "question": "What historical period did Shakespeare live and write in?",
+                "options": ["The Elizabethan Era", "The Victorian Era", "The Renaissance", "The Middle Ages"],
+                "answer": "The Elizabethan Era"
+            },
+            {
+                "question": "What language did Shakespeare write in?",
+                "options": ["Old English", "Middle English", "Early Modern English", "Latin"],
+                "answer": "Early Modern English"
+            },
+            {
+                "question": "Which of these is a famous line from Shakespeare's Romeo and Juliet?",
+                "options": ["All the world's a stage", "What's in a name? That which we call a rose by any other word would smell as sweet.", "To be or not to be, that is the question", "The quality of mercy is not strained"],
+                "answer": "What's in a name? That which we call a rose by any other word would smell as sweet."
+            },{
+                "question": "Which ancient Greek author wrote The Odyssey and The Iliad?",
+                "options": ["Sophocles", "Euripides", "Homer", "Plato"],
+                "answer": "Homer"
+            },
+            {
+                "question": "The Epic of Gilgamesh is a famous work from which ancient civilization?",
+                "options": ["Egypt", "Greece", "Mesopotamia", "Rome"],
+                "answer": "Mesopotamia"
+            },
+            {
+                "question": "Which Indian epic poem tells the story of Prince Rama and his quest to rescue his wife Sita?",
+                "options": ["The Mahabharata", "The Ramayana", "The Vedas", "The Upanishads"],
+                "answer": "The Ramayana"
+            },
+            {
+                "question": "The Tale of Genji is considered the world's first novel and was written by which Japanese author?",
+                "options": ["Murasaki Shikibu", "Sei Shonagon", "Matsuo Basho", "Lady Kaga"],
+                "answer": "Murasaki Shikibu"
+            },
+            {
+                "question": "Which Chinese philosopher's teachings are collected in the Analects?",
+                "options": ["Lao Tzu", "Confucius", "Zhuangzi", "Mencius"],
+                "answer": "Confucius"
+            },
+            {
+                "question": "Which of these is a famous work of Arabic literature?",
+                "options": ["The Divine Comedy", "One Thousand and One Nights (The Arabian Nights)", "Don Quixote", "The Canterbury Tales"],
+                "answer": "One Thousand and One Nights (The Arabian Nights)"
+            },
+            {
+                "question": "Which African writer is known for works like Things Fall Apart?",
+                "options": ["Wole Soyinka", "Chinua Achebe", "Ngugi wa Thiong'o", "Nadine Gordimer"],
+                "answer": "Chinua Achebe"
+            },
+            {
+                "question": "Which Latin American author wrote One Hundred Years of Solitude?",
+                "options": ["Jorge Luis Borges", "Gabriel García Márquez", "Pablo Neruda", "Isabel Allende"],
+                "answer": "Gabriel García Márquez"
+            },
+            {
+                "question": "Which Russian author wrote War and Peace?",
+                "options": ["Fyodor Dostoevsky", "Leo Tolstoy", "Anton Chekhov", "Nikolai Gogol"],
+                "answer": "Leo Tolstoy"
+            },
+            {
+                "question": "Which of these is NOT a common theme explored in world literature?",
+                "options": ["Love and loss", "The search for meaning", "The benefits of online shopping", "The struggle against oppression"],
+                "answer": "The benefits of online shopping"
+            }
+
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            const questionEl = document.getElementById("question");
+            const optionsEl = document.getElementById("options");
+
+            const currentQuiz = quizData[currentQuestion];
+
+            questionEl.textContent = currentQuiz.question;
+            optionsEl.innerHTML = "";
+
+            currentQuiz.options.forEach(option => {
+                const li = document.createElement("li");
+                li.classList.add("option");
+                li.textContent = option;
+                li.onclick = () => selectOption(li);
+                optionsEl.appendChild(li);
+            });
+        }
+
+        function selectOption(selectedOption) {
+            const options = document.querySelectorAll(".option");
+            options.forEach(option => option.style.background = "rgba(44, 62, 80, 0.05)");
+            selectedOption.style.background = "var(--accent-green)";
+            selectedOption.style.color = "white";
+
+            if (selectedOption.textContent === quizData[currentQuestion].answer) {
+                score++;
+            }
+        }
+
+        function loadNextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuiz();
+            } else {
+                alert(`Score is ${score}/${quizData.length}`);
+                document.getElementById("quiz").style.display = "none";
+            }
+        }
+
+        loadQuiz();
+    </script>
+</body>
+
+</html>
+
+</html>

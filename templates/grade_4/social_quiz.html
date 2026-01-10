@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bank - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --background-beige: #F5E6CA;
+            --accent-green: #2563EB;
+            --text-dark: #2C3E50;
+            --button-hover: #219651;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-right: 3px solid var(--accent-green);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .question {
+            margin: 1.5rem 0;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option {
+            background: rgba(44, 62, 80, 0.05);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .submit-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: block;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--button-hover);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <ul class="nav-list">
+            <li class="nav-item" onclick="location.href='/'">🏠 Home</li>
+            <li class="nav-item" onclick="location.href='/grade_tracker'">📊 Grade Dashboard</li>
+            <li class="nav-item" onclick="location.href='/syllabus'">📚 Textbooks</li>
+            <li class="nav-item" onclick="location.href='/quiz'">📝 Quiz Bank</li>
+            <li class="nav-item" onclick="location.href='/ai_tutor'">🤖 AI Assistant</li>
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <h1>Quiz Bank</h1>
+
+        <div id="quiz">
+            <p class="question" id="question">Question goes here...</p>
+            <ul class="options" id="options">
+            </ul>
+            <button class="submit-btn" onclick="loadNextQuestion()">Next Question</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const quizData = [
+            {
+                "question": "Which of the following is NOT a human value?",
+                "options": [
+                    "Honesty",
+                    "Respect",
+                    "Responsibility",
+                    "Violence",
+                    "None of the above"
+                ],
+                "answer": "Violence"
+            },
+            {
+                "question": "Human values are important because they:",
+                "options": [
+                    "Help us to live good lives",
+                    "Help us to build strong relationships",
+                    "Help us to create a just and compassionate society",
+                    "All of the above"
+                ],
+                "answer": "All of the above"
+            },
+            {
+                "question": "Which of the following is an example of a way to promote human values in society?",
+                "options": [
+                    "Teaching children about values",
+                    "Role modeling values in our own lives",
+                    "Speaking out against injustice",
+                    "All of the above"
+                ],
+                "answer": "All of the above"
+            },
+            {
+                "question": "Human values are:",
+                "options": [
+                    "Universal",
+                    "Cultural",
+                    "Both a and b",
+                    "None of the above"
+                ],
+                "answer": "Both a and b"
+            },
+            {
+                "question": "Which of the following is a challenge to human values in the modern world?",
+                "options": [
+                    "Materialism",
+                    "Violence",
+                    "Discrimination",
+                    "All of the above"
+                ],
+                "answer": "All of the above"
+            },{
+                "question": "Which of the following is NOT a characteristic of a society?",
+                "options": [
+                    "Shared goals and needs",
+                    "Interdependence among members",
+                    "Dynamic and ever-changing",
+                    "Isolation from other groups"
+                ],
+                "answer": "Isolation from other groups"
+            },
+            {
+                "question": "The process by which individuals learn the norms and values of their society is called:",
+                "options": [
+                    "Socialization",
+                    "Enculturation",
+                    "Acculturation",
+                    "Assimilation"
+                ],
+                "answer": "Socialization"
+            },
+            {
+                "question": "Which of the following is an example of a social institution?",
+                "options": [
+                    "Family",
+                    "Education",
+                    "Religion",
+                    "All of the above"
+                ],
+                "answer": "All of the above"
+            },
+            {
+                "question": "Social stratification refers to:",
+                "options": [
+                    "The division of society into different groups",
+                    "The unequal distribution of resources in society",
+                    "The hierarchical arrangement of social groups",
+                    "All of the above"
+                ],
+                "answer": "All of the above"
+            },
+            {
+                "question": "Which of the following is NOT a major type of social mobility?",
+                "options": [
+                    "Horizontal mobility",
+                    "Vertical mobility",
+                    "Intergenerational mobility",
+                    "Cyclical mobility"
+                ],
+                "answer": "Cyclical mobility"
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            const questionEl = document.getElementById("question");
+            const optionsEl = document.getElementById("options");
+
+            const currentQuiz = quizData[currentQuestion];
+
+            questionEl.textContent = currentQuiz.question;
+            optionsEl.innerHTML = "";
+
+            currentQuiz.options.forEach(option => {
+                const li = document.createElement("li");
+                li.classList.add("option");
+                li.textContent = option;
+                li.onclick = () => selectOption(li);
+                optionsEl.appendChild(li);
+            });
+        }
+
+        function selectOption(selectedOption) {
+            const options = document.querySelectorAll(".option");
+            options.forEach(option => option.style.background = "rgba(44, 62, 80, 0.05)");
+            selectedOption.style.background = "var(--accent-green)";
+            selectedOption.style.color = "white";
+
+            if (selectedOption.textContent === quizData[currentQuestion].answer) {
+                score++;
+            }
+        }
+
+        function loadNextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuiz();
+            } else {
+                alert(`Score is ${score}/${quizData.length}`);
+                document.getElementById("quiz").style.display = "none";
+            }
+        }
+
+        loadQuiz();
+    </script>
+</body>
+
+</html>
+
+</html>

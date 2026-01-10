@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --accent-green: #27AE60;
+            --background-beige: #F5E6CA;
+            --text-dark: #2C3E50;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            background-image: linear-gradient(rgba(245, 230, 202, 0.9), rgba(245, 230, 202, 0.9));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .sign-in-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .sign-in-container h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .sign-in-container input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .sign-in-container button {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .sign-in-container button:hover {
+            background-color: #219651;
+        }
+
+        .sign-in-container p {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .sign-in-container p a {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .sign-in-container p a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="sign-in-container">
+        <h2>Sign In</h2>
+        <form onsubmit="handleSignIn(event)">
+            <input type="text" placeholder="Full Name" required>
+            <input type="number" placeholder="Age" required>
+            <input type="text" placeholder="Student ID" required>
+            <button type="submit">Sign In</button>
+        </form>
+        <p>Don't have an account? <a href="Sign-up.html">Sign Up</a></p>
+    </div>
+
+    <script>
+        function handleSignIn(event) {
+            event.preventDefault();
+            alert('Sign in successful!'); // Placeholder for actual sign-in logic
+            window.location.href = "index.html"; // Redirect to the main dashboard after sign-in
+        }
+    </script>
+</body>
+</html>

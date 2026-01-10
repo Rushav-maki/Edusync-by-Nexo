@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Tracker</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/ai_popup.js') }}"></script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --background: white;
+            --text: #1e293b;
+            --accent-green: #27AE60;
+            --dark-background: #121212;
+            --dark-text: #e0e0e0;
+            --dark-primary: #bb86fc;
+            --dark-secondary: #03dac6;
+            --dark-card: #1e1e1e;
+            --dark-border: #333;
+        }
+
+        [data-theme="dark"] {
+            --background: var(--dark-background);
+            --text: var(--dark-text);
+            --primary: var(--dark-primary);
+            --secondary: var(--dark-secondary);
+            --card-background: var(--dark-card);
+            --border-color: var(--dark-border);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: var(--primary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-right: 1px solid #e2e8f0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            background: var(--background);
+        }
+
+        .stats-board {
+            width: 58%;
+            height: 320px;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .gpa-input {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .gpa-input input {
+            padding: 0.8rem 1.2rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            width: 200px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .gpa-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .gpa-input button {
+            padding: 0.8rem 1.5rem;
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .gpa-input button:hover {
+            background: #219651;
+            transform: translateY(-2px);
+        }
+
+        .flashcard-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .flashcard {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 250px;
+            text-align: center;
+            font-size: 1.2rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .flashcard:hover {
+            transform: translateY(-5px);
+            background: var(--primary);
+            color: white;
+            border-color: transparent;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div class="logo">
+                <span>🎓</span>
+                EduSync
+            </div>
+            <button id="themeToggle" class="action-btn">Toggle Dark Mode</button>
+        </header>
+
+        <nav class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item" onclick="location.href='/'">🏠 Home</li>
+                <li class="nav-item" onclick="location.href='/grade_tracker'">📊 Grade Tracker</li>
+                <li class="nav-item" onclick="location.href='/syllabus'">📚 Textbooks</li>
+                <li class="nav-item" onclick="location.href='/quiz'">📝 Quiz Bank</li>
+                <li class="nav-item" onclick="location.href='/ai_tutor'">🤖 AI Assistant</li>
+                <li class="nav-item" onclick="location.href='/flashcards'">🎴 Flashcards</li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>GPA Tracker</h1>
+            <div class="stats-board">
+                <canvas id="gpaChart"></canvas>
+            </div>
+
+            <div class="gpa-input">
+                <input type="number" id="gpaInput" placeholder="Enter your GPA" step="0.01" min="0" max="4.0">
+                <button onclick="addGPA()">Add GPA</button>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" id="recent-card">📌 Most Recent GPA</div>
+                <div class="flashcard" id="history-card">📜 Past 4 GPA Scores</div>
+                <div class="flashcard" id="all-time-card">🏆 All-Time Average GPA</div>
+                <div class="flashcard" id="clear-card" onclick="clearHistory()">🗑️ Clear History</div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let gpas = JSON.parse(localStorage.getItem("gpas")) || [];
+        let gpaChart;
+
+        function initializeChart() {
+            const ctx = document.getElementById('gpaChart').getContext('2d');
+            gpaChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: Array.from({ length: gpas.length }, (_, i) => `Semester ${i + 1}`),
+                    datasets: [{
+                        label: 'GPA',
+                        data: gpas,
+                        borderColor: 'var(--primary)',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 4.0,
+                        }
+                    },
+                    responsive: true,
+                    maintainAspectRatio: false,
+                }
+            });
+        }
+
+        function updateChart() {
+            gpaChart.data.labels = Array.from({ length: gpas.length }, (_, i) => `Semester ${i + 1}`);
+            gpaChart.data.datasets[0].data = gpas;
+            gpaChart.update();
+        }
+
+        function updateStats() {
+            document.getElementById('recent-card').innerText = `📌 Most Recent GPA: ${gpas[gpas.length - 1] || 'N/A'}`;
+            document.getElementById('history-card').innerText = `📜 Last 4 GPAs: ${gpas.slice(-4).join(', ') || 'N/A'}`;
+            document.getElementById('all-time-card').innerText = `🏆 All-Time Average GPA: ${gpas.length > 0 ? (gpas.reduce((a, b) => a + b, 0) / gpas.length).toFixed(2) : 'N/A'}`;
+
+            updateChart();
+            sendGpaDataToAI(); // Automatically notify AI
+        }
+
+        async function sendGpaDataToAI() {
+            try {
+                const response = await fetch("/api/track_gpa", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ gpa_history: gpas })
+                });
+
+                let data = await response.json();
+                appendAiNotification(data.message);
+
+            } catch (error) {
+                console.error("Error sending GPA to AI:", error);
+            }
+        }
+
+        function appendAiNotification(message) {
+            let alertBox = document.createElement("div");
+            alertBox.innerText = `🤖 AI Notification: ${message}`;
+            alertBox.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                padding: 12px;
+                background: #2563eb;
+                color: white;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                transition: opacity 0.5s ease-in-out;
+            `;
+            document.body.appendChild(alertBox);
+            setTimeout(() => {
+                alertBox.style.opacity = '0';
+                setTimeout(() => alertBox.remove(), 500);
+            }, 3000);
+        }
+
+        function addGPA() {
+            let input = document.getElementById('gpaInput').value;
+            if (input) {
+                let gpa = parseFloat(input);
+                if (gpa < 0 || gpa > 4.0 || isNaN(gpa)) {
+                    alert("Enter a valid GPA between 0.0 and 4.0.");
+                    return;
+                }
+                gpas.push(gpa);
+                localStorage.setItem("gpas", JSON.stringify(gpas));
+                updateStats();
+            }
+        }
+
+        function clearHistory() {
+            localStorage.removeItem("gpas");
+            gpas = [];
+            updateStats();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initializeChart();
+            updateStats();
+        });
+
+        // Dark mode toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.dataset.theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+        });
+    </script>
+</body>
+
+</html>

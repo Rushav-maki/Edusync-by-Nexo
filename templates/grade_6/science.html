@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bank - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --background-beige: #F5E6CA;
+            --accent-green: #2563EB;
+            --text-dark: #2C3E50;
+            --button-hover: #219651;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-right: 3px solid var(--accent-green);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .question {
+            margin: 1.5rem 0;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option {
+            background: rgba(44, 62, 80, 0.05);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .submit-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: block;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--button-hover);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <ul class="nav-list">
+            <li class="nav-item" onclick="location.href='index.html'">🏠 Home</li>
+            <li class="nav-item" onclick="location.href='grade tracker.html'">📊 Grade Dashboard</li>
+            <li class="nav-item" onclick="location.href='syllabus.html'">📚 Textbooks</li>
+            <li class="nav-item" onclick="location.href='quiz.html'">📝 Quiz Bank</li>
+            <li class="nav-item" onclick="location.href='ai tutor.html'">🤖 AI Assistant</li>
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <h1>Quiz Bank</h1>
+
+        <div id="quiz">
+            <p class="question" id="question">Question goes here...</p>
+            <ul class="options" id="options">
+            </ul>
+            <button class="submit-btn" onclick="loadNextQuestion()">Next Question</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const quizData = [
+            {
+                "question": "Which of the following is an example of a physical change?",
+                "options": ["Burning wood", "Rusting iron", "Melting ice", "Cooking an egg"],
+                "answer": "Melting ice"
+            },
+            {
+                "question": "In a physical change, the substance's _________ remains the same.",
+                "options": ["Chemical composition", "Mass", "Volume", "All of the above"],
+                "answer": "Chemical composition"
+            },
+            {
+                "question": "Which process is NOT a physical change?",
+                "options": ["Dissolving sugar in water", "Boiling water", "Digesting food", "Freezing water"],
+                "answer": "Digesting food"
+            },
+            {
+                "question": "What happens to the particles during a physical change?",
+                "options": ["They break apart", "They rearrange", "They disappear", "They change into new particles"],
+                "answer": "They rearrange"
+            },
+            {
+                "question": "Which property does NOT change during a physical change?",
+                "options": ["Shape", "Size", "Density", "Chemical identity"],
+                "answer": "Chemical identity"
+            },
+            {
+                "question": "Which of the following is a reversible physical change?",
+                "options": ["Tearing paper", "Breaking a glass", "Melting wax", "Cutting hair"],
+                "answer": "Melting wax"
+            },
+            {
+                "question": "What kind of change is it when you bend a metal wire?",
+                "options": ["Chemical change", "Physical change", "Both", "None of the above"],
+                "answer": "Physical change"
+            },
+            {
+                "question": "Which of these is NOT a physical property?",
+                "options": ["Color", "Flammability", "Odor", "Texture"],
+                "answer": "Flammability"
+            },
+            {
+                "question": "What is the name of the process when a solid changes directly into a gas?",
+                "options": ["Melting", "Evaporation", "Sublimation", "Condensation"],
+                "answer": "Sublimation"
+            },
+            {
+                "question": "Which of the following is a physical change that occurs in the water cycle?",
+                "options": ["Photosynthesis", "Respiration", "Evaporation", "Decomposition"],
+                "answer": "Evaporation"
+            },
+            {
+                "question": "Which of the following is an example of a chemical change?",
+                "options": ["Dissolving salt in water", "Burning a candle", "Tearing a piece of paper", "Boiling water"],
+                "answer": "Burning a candle"
+            },
+            {
+                "question": "What is a key sign that a chemical change has occurred?",
+                "options": ["Change in shape", "Change in state", "Formation of a new substance", "Change in size"],
+                "answer": "Formation of a new substance"
+            },
+            {
+                "question": "Which of these is NOT a chemical change?",
+                "options": ["Baking a cake", "Rusting of a nail", "Melting chocolate", "Souring milk"],
+                "answer": "Melting chocolate"
+            },
+            {
+                "question": "In a chemical change, _________ are broken and/or formed.",
+                "options": ["Atoms", "Molecules", "Bonds", "Particles"],
+                "answer": "Bonds"
+            },
+            {
+                "question": "Which of the following is an irreversible chemical change?",
+                "options": ["Freezing water", "Burning wood", "Dissolving sugar", "Melting ice"],
+                "answer": "Burning wood"
+            },
+            {
+                "question": "What is the chemical change that occurs when food is cooked?",
+                "options": ["Denaturation", "Evaporation", "Condensation", "Sublimation"],
+                "answer": "Denaturation"
+            },
+            {
+                "question": "Which gas is produced during a chemical change like burning?",
+                "options": ["Oxygen", "Carbon dioxide", "Hydrogen", "Nitrogen"],
+                "answer": "Carbon dioxide"
+            },
+            {
+                "question": "Which of these is a chemical property?",
+                "options": ["Density", "Color", "Reactivity", "Melting point"],
+                "answer": "Reactivity"
+            },
+            {
+                "question": "What is the name of the chemical change that occurs when iron is exposed to oxygen and moisture?",
+                "options": ["Combustion", "Oxidation", "Reduction", "Neutralization"],
+                "answer": "Oxidation"
+            },
+            {
+                "question": "Which of the following is a chemical change that is essential for life on Earth?",
+                "options": ["Photosynthesis", "Evaporation", "Condensation", "Melting"],
+                "answer": "Photosynthesis"
+            }, {
+                "question": "What is an ecosystem?",
+                "options": [
+                    "A community of living organisms",
+                    "A physical environment",
+                    "A community of living organisms interacting with their physical environment",
+                    "A group of organisms of the same species"
+                ],
+                "answer": "A community of living organisms interacting with their physical environment"
+            },
+            {
+                "question": "Which of the following is NOT a component of an ecosystem?",
+                "options": ["Living organisms", "Sunlight", "Water", "Rocks"],
+                "answer": "Rocks"
+            },
+            {
+                "question": "What are the two main types of ecosystems?",
+                "options": ["Terrestrial and aquatic", "Natural and artificial", "Large and small", "Simple and complex"],
+                "answer": "Terrestrial and aquatic"
+            },
+            {
+                "question": "Which of the following is an example of a terrestrial ecosystem?",
+                "options": ["Coral reef", "Desert", "Pond", "Ocean"],
+                "answer": "Desert"
+            },
+            {
+                "question": "Which of the following is an example of an aquatic ecosystem?",
+                "options": ["Forest", "Grassland", "Lake", "Tundra"],
+                "answer": "Lake"
+            },
+            {
+                "question": "What is the role of producers in an ecosystem?",
+                "options": [
+                    "To consume other organisms",
+                    "To decompose dead organisms",
+                    "To produce their own food",
+                    "To hunt for food"
+                ],
+                "answer": "To produce their own food"
+            },
+            {
+                "question": "What is the role of consumers in an ecosystem?",
+                "options": [
+                    "To produce their own food",
+                    "To decompose dead organisms",
+                    "To consume other organisms",
+                    "To provide energy for other organisms"
+                ],
+                "answer": "To consume other organisms"
+            },
+            {
+                "question": "What is the role of decomposers in an ecosystem?",
+                "options": [
+                    "To produce their own food",
+                    "To consume other organisms",
+                    "To break down dead organisms",
+                    "To provide shelter for other organisms"
+                ],
+                "answer": "To break down dead organisms"
+            },
+            {
+                "question": "What is a food chain?",
+                "options": [
+                    "A network of interconnected food webs",
+                    "The transfer of energy from one organism to another",
+                    "A group of organisms that live in the same area",
+                    "The physical environment of an ecosystem"
+                ],
+                "answer": "The transfer of energy from one organism to another"
+            },
+            {
+                "question": "What is a food web?",
+                "options": [
+                    "A linear sequence of organisms that eat each other",
+                    "A network of interconnected food chains",
+                    "All the organisms that live in the same area",
+                    "The physical environment of an ecosystem"
+                ],
+                "answer": "A network of interconnected food chains"
+            }
+
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            const questionEl = document.getElementById("question");
+            const optionsEl = document.getElementById("options");
+
+            const currentQuiz = quizData[currentQuestion];
+
+            questionEl.textContent = currentQuiz.question;
+            optionsEl.innerHTML = "";
+
+            currentQuiz.options.forEach(option => {
+                const li = document.createElement("li");
+                li.classList.add("option");
+                li.textContent = option;
+                li.onclick = () => selectOption(li);
+                optionsEl.appendChild(li);
+            });
+        }
+
+        function selectOption(selectedOption) {
+            const options = document.querySelectorAll(".option");
+            options.forEach(option => option.style.background = "rgba(44, 62, 80, 0.05)");
+            selectedOption.style.background = "var(--accent-green)";
+            selectedOption.style.color = "white";
+
+            if (selectedOption.textContent === quizData[currentQuestion].answer) {
+                score++;
+            }
+        }
+
+        function loadNextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuiz();
+            } else {
+                alert(`Score is ${score}/${quizData.length}`);
+                document.getElementById("quiz").style.display = "none";
+            }
+        }
+
+        loadQuiz();
+    </script>
+</body>
+
+</html>
+
+</html>

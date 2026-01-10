@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSync - Global Learning Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="{{ url_for('static', filename='js/ai_popup.js') }}"></script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --background: white;
+            --text: #1e293b;
+            --sidebar-width: 280px;
+            --dark-background: #121212;
+            --dark-text: #e0e0e0;
+            --dark-primary: #bb86fc;
+            --dark-secondary: #03dac6;
+            --dark-card: #1e1e1e;
+            --dark-border: #333;
+        }
+
+        [data-theme="dark"] {
+            --background: var(--dark-background);
+            --text: var(--dark-text);
+            --primary: var(--dark-primary);
+            --secondary: var(--dark-secondary);
+            --card-background: var(--dark-card);
+            --border-color: var(--dark-border);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: var(--background);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .sidebar {
+            background: var(--background);
+            padding: 2rem;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .nav-item:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+
+        .feature-card {
+            background: var(--card-background);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-top: auto;
+        }
+
+        .action-btn:hover {
+            background: var(--secondary);
+            transform: scale(1.02);
+        }
+
+        .calendar-streak {
+            margin-left: 20px;
+            padding: 5px 15px;
+            background: var(--card-background);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .streak-count {
+            font-size: 0.9rem;
+            color: var(--text);
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .weekly-calendar {
+            display: flex;
+            gap: 5px;
+        }
+
+        .calendar-day {
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            color: var(--text);
+            background: #f1f5f9;
+        }
+
+        .calendar-day.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .calendar-day.today {
+            border: 2px solid var(--primary);
+            font-weight: bold;
+        }
+
+        .calendar-day.today.active {
+            background: var(--secondary);
+            border: 2px solid white;
+        }
+
+        .stats-card {
+            background: var(--primary);
+            color: white;
+            padding: 3rem;
+            border-radius: 12px;
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .brand-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .brand-title {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .brand-slogan {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .brand-description {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .stats-section {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 600;
+        }
+
+        .stat-label {
+            color: #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+                height: 100vh;
+                width: 100vw;
+            }
+
+            .sidebar {
+                position: fixed;
+                left: -280px;
+                top: 0;
+                height: 100vh;
+                transition: left 0.3s ease;
+                z-index: 100;
+                background: var(--background);
+            }
+
+            .sidebar.active {
+                left: 0;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .main-content {
+                padding: 1rem;
+                height: calc(100vh - 70px);
+                width: 100%;
+            }
+
+            .header {
+                height: 70px;
+                padding: 1rem;
+            }
+
+            .feature-card {
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="menu-toggle">☰</button>
+                <div class="logo">
+                    <span>🎓</span>
+                    EduSync
+                </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <div class="calendar-streak">
+                    <div class="streak-count">🔥 <span id="streakCount">0</span> days</div>
+                    <div class="weekly-calendar">
+                        <div class="calendar-day" data-day="0">S</div>
+                        <div class="calendar-day" data-day="1">M</div>
+                        <div class="calendar-day" data-day="2">T</div>
+                        <div class="calendar-day" data-day="3">W</div>
+                        <div class="calendar-day" data-day="4">T</div>
+                        <div class="calendar-day" data-day="5">F</div>
+                        <div class="calendar-day" data-day="6">S</div>
+                    </div>
+                </div>
+                <div id="userProfile" style="cursor: pointer;">
+                </div>
+                <button id="themeToggle" class="action-btn">Toggle Dark Mode</button>
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item" onclick="location.href='/grade_tracker'">📊 Grade Tracker</li>
+                <li class="nav-item" onclick="location.href='/syllabus'">📚 Textbooks</li>
+                <li class="nav-item" onclick="location.href='/quiz'">📝 Quiz Bank</li>
+                <li class="nav-item" onclick="location.href='/ai_tutor'">🤖 AI Assistant</li>
+                <li class="nav-item" onclick="location.href='/flashcards'">🎴 Flashcards</li>
+                <li class="nav-item" onclick="location.href='/connect'">👥 Connect with Others</li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="stats-card">
+                <div class="brand-section">
+                    <h1 class="brand-title">EDUSYNC</h1>
+                    <p class="brand-slogan">Empowering Minds, Enriching Futures</p>
+                    <p class="brand-description">Your complete digital learning companion offering personalized
+                        education through interactive lessons, smart assessments, and AI-powered tutoring.</p>
+                </div>
+                <div class="stats-section">
+                    <div class="stat-item">
+                        <div class="stat-value">100+</div>
+                        <div class="stat-label">Active Students</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">50+</div>
+                        <div class="stat-label">Available Quizzes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">85%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-card">
+                <h3>📊 Grade Tracker</h3>
+                <p>Track your academic progress with interactive charts and real-time analytics.</p>
+                <button class="action-btn" onclick="location.href='/grade_tracker'">View Progress</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>📚 Digital Library</h3>
+                <p>Access comprehensive study materials and textbooks across all subjects.</p>
+                <button class="action-btn" onclick="location.href='/syllabus'">Browse Library</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>📝 Quiz Bank</h3>
+                <p>Test your knowledge with our extensive collection of practice quizzes.</p>
+                <button class="action-btn" onclick="location.href='/quiz'">Start Quiz</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>🤖 AI Tutor</h3>
+                <p>Get 24/7 personalized learning support powered by advanced AI.</p>
+                <button class="action-btn" onclick="location.href='/ai_tutor'">Ask AI Tutor</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>🎴 Flashcards</h3>
+                <p>Study and memorize key concepts with interactive flashcards.</p>
+                <button class="action-btn" onclick="location.href='/flashcards'">Start Learning</button>
+            </div>
+
+            <div class="feature-card">
+                <h3>👥 Connect</h3>
+                <p>Connect and study with other students from around the world.</p>
+                <button class="action-btn" onclick="location.href='/connect'">Find Study Partners</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStreak();
+            const themeToggle = document.getElementById('themeToggle');
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+
+            themeToggle.addEventListener('click', () => {
+                const newTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+        });
+
+        function updateStreak() {
+            const today = new Date();
+            const todayDay = today.getDay();
+            let streakData = JSON.parse(localStorage.getItem('streakData')) || { streak: 0, lastActive: null, activeDays: [] };
+
+            const lastActive = new Date(streakData.lastActive);
+            const daysDifference = Math.floor((today - lastActive) / (1000 * 60 * 60 * 24));
+
+            if (isNaN(lastActive.getTime()) || daysDifference > 1) {
+                streakData.streak = 1;
+                streakData.activeDays = [todayDay];
+            } else if (daysDifference === 1) {
+                streakData.streak += 1;
+                streakData.activeDays.push(todayDay);
+            }
+
+            streakData.lastActive = today;
+            localStorage.setItem('streakData', JSON.stringify(streakData));
+
+            document.getElementById('streakCount').textContent = streakData.streak;
+            updateCalendar(streakData.activeDays, todayDay);
+        }
+
+        function updateCalendar(activeDays, todayDay) {
+            document.querySelectorAll('.calendar-day').forEach(day => {
+                const dayNum = parseInt(day.dataset.day);
+                day.classList.remove('active', 'today');
+                if (activeDays.includes(dayNum)) {
+                    day.classList.add('active');
+                }
+                if (dayNum === todayDay) {
+                    day.classList.add('today');
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', updateStreak);
+
+        const menuToggle = document.querySelector('.menu-toggle');
+        const sidebar = document.querySelector('.sidebar');
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (sidebar.classList.contains('active') &&
+                !sidebar.contains(e.target) &&
+                !menuToggle.contains(e.target)) {
+                sidebar.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

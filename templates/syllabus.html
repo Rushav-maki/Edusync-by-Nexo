@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Syllabus</title>
+    <script src="{{ url_for('static', filename='js/ai_popup.js') }}"></script>
+
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --accent-green: #3b82f6;
+            --background: white;
+            --text-dark: #2C3E50;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            min-height: 100vh;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: var(--primary-blue);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-right: 3px solid var(--accent-green);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .main-content {
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .grade-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .grade-title {
+            color: var(--primary-blue);
+            border-bottom: 3px solid var(--accent-green);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .book-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .book-icon {
+            font-size: 2rem;
+            color: var(--accent-green);
+        }
+
+        .book-title {
+            margin: 0;
+            color: var(--text-dark);
+            font-size: 1rem;
+        }
+
+        .download-btn {
+            background-color: var(--accent-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background-color: #219651;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <h1>EduSync</h1>
+            <div class="alert-badge">
+                📚 Educational Year 2081
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item" onclick="location.href='/'">🏠 Back to Home</li>
+                <li class="nav-item" onclick="location.href='/grade_tracker'">📊 Grade Dashboard</li>
+                <li class="nav-item" onclick="location.href='/quiz'">📝 Quiz Bank</li>
+                <li class="nav-item" onclick="location.href='/ai_tutor'">🤖 AI Assistant</li>
+                <li class="nav-item" onclick="location.href='/flashcards'">🎴 Flashcards</li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="grade-section">
+                <h2 class="grade-title">Grade 3</h2>
+                <div class="books-grid">
+                    <div class="book-card" onclick="window.open('content/My Mathematics Grade 3.pdf', '_blank')">
+                        <div class="book-icon">📐</div>
+                        <h3 class="book-title">Mathematics</h3>
+                        <a href="content/My Mathematics Grade 3.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/english_3.pdf', '_blank')">
+                        <div class="book-icon">📖</div>
+                        <h3 class="book-title">English</h3>
+                        <a href="content/english_3.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/Our Serofero Grade 3.pdf', '_blank')">
+                        <div class="book-icon">🌍</div>
+                        <h3 class="book-title">Our Serofero</h3>
+                        <a href="content/Our Serofero Grade 3.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/Nepali Grade 3.pdf', '_blank')">
+                        <div class="book-icon">📚</div>
+                        <h3 class="book-title">Nepali</h3>
+                        <a href="content/Nepali Grade 3.pdf" class="download-btn">Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grade-section">
+                <h2 class="grade-title">Grade 4</h2>
+                <div class="books-grid">
+                    <div class="book-card" onclick="window.open('content/Mathematics Grade 4.pdf', '_blank')">
+                        <div class="book-icon">📐</div>
+                        <h3 class="book-title">Mathematics</h3>
+                        <a href="content/Mathematics Grade 4.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/English Grade 4.pdf', '_blank')">
+                        <div class="book-icon">📖</div>
+                        <h3 class="book-title">English</h3>
+                        <a href="content/English Grade 4.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card"
+                        onclick="window.open('content/Science and Technology Grade 4.pdf', '_blank')">
+                        <div class="book-icon">🔬</div>
+                        <h3 class="book-title">Science and Technology</h3>
+                        <a href="content/Science and Technology Grade 4.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card"
+                        onclick="window.open('content/Social Studies and Human Value Education Grade 4.pdf', '_blank')">
+                        <div class="book-icon">🌎</div>
+                        <h3 class="book-title">Social Studies</h3>
+                        <a href="content/Social Studies and Human Value Education Grade 4.pdf" class="download-btn">Open
+                            Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grade-section">
+                <h2 class="grade-title">Grade 5</h2>
+                <div class="books-grid">
+                    <div class="book-card" onclick="window.open('content/Mathematics Grade 5.pdf', '_blank')">
+                        <div class="book-icon">📐</div>
+                        <h3 class="book-title">Mathematics</h3>
+                        <a href="content/Mathematics Grade 5.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/English Grade 5.pdf', '_blank')">
+                        <div class="book-icon">📖</div>
+                        <h3 class="book-title">English</h3>
+                        <a href="content/English Grade 5.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card"
+                        onclick="window.open('content/Science and Technology Grade 5.pdf', '_blank')">
+                        <div class="book-icon">🔬</div>
+                        <h3 class="book-title">Science and Technology</h3>
+                        <a href="content/Science and Technology Grade 5.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/Social Studies Grade 5.pdf', '_blank')">
+                        <div class="book-icon">🌎</div>
+                        <h3 class="book-title">Social Studies</h3>
+                        <a href="content/Social Studies Grade 5.pdf" class="download-btn">Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grade-section">
+                <h2 class="grade-title">Grade 6</h2>
+                <div class="books-grid">
+                    <div class="book-card" onclick="window.open('content/My Mathematics Grade 6.pdf', '_blank')">
+                        <div class="book-icon">📐</div>
+                        <h3 class="book-title">Mathematics</h3>
+                        <a href="content/My Mathematics Grade 6.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/English Grade 6.pdf', '_blank')">
+                        <div class="book-icon">📖</div>
+                        <h3 class="book-title">English</h3>
+                        <a href="content/English Grade 6.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card"
+                        onclick="window.open('content/Science and Technology Grade 6.pdf', '_blank')">
+                        <div class="book-icon">🔬</div>
+                        <h3 class="book-title">Science and Technology</h3>
+                        <a href="content/Science and Technology Grade 6.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card"
+                        onclick="window.open('content/Social Studies and Human Value Education Grade 6.pdf', '_blank')">
+                        <div class="book-icon">🌎</div>
+                        <h3 class="book-title">Social Studies</h3>
+                        <a href="content/Social Studies and Human Value Education Grade 6.pdf" class="download-btn">Open
+                            Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grade-section">
+                <h2 class="grade-title">Grade 7</h2>
+                <div class="books-grid">
+                    <div class="book-card" onclick="window.open('content/Mathematics Grade 7.pdf', '_blank')">
+                        <div class="book-icon">📐</div>
+                        <h3 class="book-title">Mathematics</h3>
+                        <a href="content/Mathematics Grade 7.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/English Grade 7.pdf', '_blank')">
+                        <div class="book-icon">📖</div>
+                        <h3 class="book-title">English</h3>
+                        <a href="content/English Grade 7.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card"
+                        onclick="window.open('content/Science and Technology Grade 7.pdf', '_blank')">
+                        <div class="book-icon">🔬</div>
+                        <h3 class="book-title">Science and Technology</h3>
+                        <a href="content/Science and Technology Grade 7.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card"
+                        onclick="window.open('content/Social Studies and Human Value Education Grade 7.pdf', '_blank')">
+                        <div class="book-icon">🌎</div>
+                        <h3 class="book-title">Social Studies</h3>
+                        <a href="content/Social Studies and Human Value Education Grade 7.pdf" class="download-btn">Open
+                            Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grade-section">
+                <h2 class="grade-title">Grade 8</h2>
+                <div class="books-grid">
+                    <div class="book-card" onclick="window.open('content/Mathematics Grade 8.pdf', '_blank')">
+                        <div class="book-icon">📐</div>
+                        <h3 class="book-title">Mathematics</h3>
+                        <a href="content/Mathematics Grade 8.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/English Grade 8.pdf', '_blank')">
+                        <div class="book-icon">📖</div>
+                        <h3 class="book-title">English</h3>
+                        <a href="content/English Grade 8.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card"
+                        onclick="window.open('content/Science and Technology Grade 8.pdf', '_blank')">
+                        <div class="book-icon">🔬</div>
+                        <h3 class="book-title">Science and Technology</h3>
+                        <a href="content/Science and Technology Grade 8.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card"
+                        onclick="window.open('content/Social Studies and Human Value Education Grade 8.pdf', '_blank')">
+                        <div class="book-icon">🌎</div>
+                        <h3 class="book-title">Social Studies</h3>
+                        <a href="content/Social Studies and Human Value Education Grade 8.pdf" class="download-btn">Open
+                            Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grade-section">
+                <h2 class="grade-title">Grade 9</h2>
+                <div class="books-grid">
+                    <div class="book-card" onclick="window.open('content/Mathematics Grade 9 Part 1.pdf', '_blank')">
+                        <div class="book-icon">📐</div>
+                        <h3 class="book-title">Mathematics (Part 1)</h3>
+                        <a href="content/Mathematics Grade 9 Part 1.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/Mathematics Grade 9 Part 2.pdf', '_blank')">
+                        <div class="book-icon">📐</div>
+                        <h3 class="book-title">Mathematics (Part 2)</h3>
+                        <a href="content/Mathematics Grade 9 Part 2.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/English Grade 9.pdf', '_blank')">
+                        <div class="book-icon">📖</div>
+                        <h3 class="book-title">English</h3>
+                        <a href="content/English Grade 9.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card"
+                        onclick="window.open('content/Science and Technology Grade 9.pdf', '_blank')">
+                        <div class="book-icon">🔬</div>
+                        <h3 class="book-title">Science and Technology</h3>
+                        <a href="content/Science and Technology Grade 9.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/Social Studies Grade 9.pdf', '_blank')">
+                        <div class="book-icon">🌎</div>
+                        <h3 class="book-title">Social Studies</h3>
+                        <a href="content/Social Studies Grade 9.pdf" class="download-btn">Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grade-section">
+                <h2 class="grade-title">Grade 10</h2>
+                <div class="books-grid">
+                    <div class="book-card" onclick="window.open('content/Mathematics Class 10 Part 1.pdf', '_blank')">
+                        <div class="book-icon">📐</div>
+                        <h3 class="book-title">Mathematics (Part 1)</h3>
+                        <a href="content/Mathematics Class 10 Part 1.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/Mathematics Class 10 Part 2.pdf', '_blank')">
+                        <div class="book-icon">📐</div>
+                        <h3 class="book-title">Mathematics (Part 2)</h3>
+                        <a href="content/Mathematics Class 10 Part 2.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/English Grade 10.pdf', '_blank')">
+                        <div class="book-icon">📖</div>
+                        <h3 class="book-title">English</h3>
+                        <a href="content/English Grade 10.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card"
+                        onclick="window.open('content/Science and Technology Grade 10.pdf', '_blank')">
+                        <div class="book-icon">🔬</div>
+                        <h3 class="book-title">Science and Technology</h3>
+                        <a href="content/Science and Technology Grade 10.pdf" class="download-btn">Open Book</a>
+                    </div>
+                    <div class="book-card" onclick="window.open('content/Social Studies Grade 10.pdf', '_blank')">
+                        <div class="book-icon">🌎</div>
+                        <h3 class="book-title">Social Studies</h3>
+                        <a href="content/Social Studies Grade 10.pdf" class="download-btn">Open Book</a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    {% if show_ai %}
+    <script src="{{ url_for('static', filename='js/ai_popup.js') }}"></script>
+    {% endif %}
+</body>
+
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bank - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --background-beige: #F5E6CA;
+            --accent-green: #2563EB;
+            --text-dark: #2C3E50;
+            --button-hover: #219651;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-right: 3px solid var(--accent-green);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .question {
+            margin: 1.5rem 0;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option {
+            background: rgba(44, 62, 80, 0.05);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .submit-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: block;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--button-hover);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <ul class="nav-list">
+            <li class="nav-item" onclick="location.href='index.html'">🏠 Home</li>
+            <li class="nav-item" onclick="location.href='grade tracker.html'">📊 Grade Dashboard</li>
+            <li class="nav-item" onclick="location.href='syllabus.html'">📚 Textbooks</li>
+            <li class="nav-item" onclick="location.href='quiz.html'">📝 Quiz Bank</li>
+            <li class="nav-item" onclick="location.href='ai tutor.html'">🤖 AI Assistant</li>
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <h1>Quiz Bank</h1>
+
+        <div id="quiz">
+            <p class="question" id="question">Question goes here...</p>
+            <ul class="options" id="options">
+            </ul>
+            <button class="submit-btn" onclick="loadNextQuestion()">Next Question</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const quizData = [
+            {
+                "question": "Which of the following is NOT a primary goal of critical analysis?",
+                "options": ["To understand the author's purpose", "To identify the strengths and weaknesses of an argument", "To summarize the text", "To evaluate the effectiveness of communication"],
+                "answer": "To summarize the text"
+            },
+            {
+                "question": "What does 'close reading' involve in critical analysis?",
+                "options": ["Skimming the text quickly", "Paying careful attention to the language, structure, and details of the text", "Reading the text only once", "Relying solely on outside sources for interpretation"],
+                "answer": "Paying careful attention to the language, structure, and details of the text"
+            },
+            {
+                "question": "Which of the following is a key element of a critical analysis essay?",
+                "options": ["A simple summary of the text", "A clear thesis statement that presents your interpretation", "Only positive feedback about the text", "Avoidance of any specific examples from the text"],
+                "answer": "A clear thesis statement that presents your interpretation"
+            },
+            {
+                "question": "What is the purpose of analyzing the context of a text?",
+                "options": ["To ignore the author's background", "To understand the historical, social, or cultural influences on the text", "To focus only on the surface meaning of the words", "To avoid considering different interpretations"],
+                "answer": "To understand the historical, social, or cultural influences on the text"
+            },
+            {
+                "question": "What does it mean to evaluate the evidence presented in an argument?",
+                "options": ["To accept everything the author says without question", "To assess the credibility, relevance, and sufficiency of the support", "To dismiss any evidence that contradicts your own opinion", "To focus only on the quantity of evidence, not the quality"],
+                "answer": "To assess the credibility, relevance, and sufficiency of the support"
+            },
+            {
+                "question": "Which of the following is an example of a critical analysis question?",
+                "options": ["What is the author's main point?", "How effectively does the author use rhetorical devices?", "What is the plot of the story?", "Who are the main characters?"],
+                "answer": "How effectively does the author use rhetorical devices?"
+            },
+            {
+                "question": "What is the difference between objective and subjective analysis?",
+                "options": ["Objective analysis is based on personal opinions, while subjective analysis is based on facts.", "Objective analysis is based on facts, while subjective analysis is based on personal opinions.", "There is no difference between objective and subjective analysis.", "Objective analysis is easier than subjective analysis."],
+                "answer": "Objective analysis is based on facts, while subjective analysis is based on personal opinions."
+            },
+            {
+                "question": "What is the role of interpretation in critical analysis?",
+                "options": ["To avoid making any judgments about the text", "To develop a reasoned understanding of the text's meaning and significance", "To simply retell the story in your own words", "To ignore any ambiguities or complexities in the text"],
+                "answer": "To develop a reasoned understanding of the text's meaning and significance"
+            },
+            {
+                "question": "What is a common pitfall to avoid in critical analysis?",
+                "options": ["Supporting your claims with evidence from the text", "Presenting a balanced evaluation of the text", "Simply summarizing the text without offering any analysis", "Considering multiple perspectives on the text"],
+                "answer": "Simply summarizing the text without offering any analysis"
+            },
+            {
+                "question": "What is the importance of a strong thesis statement in a critical analysis essay?",
+                "options": ["It summarizes the plot of the text.", "It presents the main points of your analysis and interpretation.", "It provides background information about the author.", "It lists all the rhetorical devices used in the text."],
+                "answer": "It presents the main points of your analysis and interpretation."
+            }, {
+                "question": "Which of the following is the primary purpose of an essay?",
+                "options": ["To tell a story", "To present and develop an argument or idea", "To summarize information", "To entertain the reader"],
+                "answer": "To present and develop an argument or idea"
+            },
+            {
+                "question": "What is a thesis statement?",
+                "options": ["A concluding sentence", "The main point or argument of the essay", "A supporting detail", "A transition word"],
+                "answer": "The main point or argument of the essay"
+            },
+            {
+                "question": "What are the main components of a typical essay structure?",
+                "options": ["Introduction, body paragraphs, conclusion", "Title, abstract, references", "Beginning, middle, end", "Abstract, introduction, conclusion"],
+                "answer": "Introduction, body paragraphs, conclusion"
+            },
+            {
+                "question": "What is the purpose of the introduction paragraph?",
+                "options": ["To summarize the main points of the essay", "To introduce the topic and state the thesis", "To provide background information", "To offer concluding remarks"],
+                "answer": "To introduce the topic and state the thesis"
+            },
+            {
+                "question": "What is the function of body paragraphs in an essay?",
+                "options": ["To introduce the topic", "To develop and support the thesis statement", "To summarize the main points", "To provide concluding remarks"],
+                "answer": "To develop and support the thesis statement"
+            },
+            {
+                "question": "What is the purpose of a topic sentence?",
+                "options": ["To introduce the main idea of a paragraph", "To summarize the entire essay", "To provide background information", "To conclude the essay"],
+                "answer": "To introduce the main idea of a paragraph"
+            },
+            {
+                "question": "What is the role of evidence in an essay?",
+                "options": ["To confuse the reader", "To support the claims made in the essay", "To make the essay longer", "To distract from the main argument"],
+                "answer": "To support the claims made in the essay"
+            },
+            {
+                "question": "What is a conclusion paragraph?",
+                "options": ["A summary of the main points and a restatement of the thesis", "An introduction to the topic", "A body paragraph", "A list of references"],
+                "answer": "A summary of the main points and a restatement of the thesis"
+            },
+            {
+                "question": "What is the importance of organization in essay writing?",
+                "options": ["It makes the essay easier to read and understand.", "It makes the essay longer.", "It is not important.", "It confuses the reader."],
+                "answer": "It makes the essay easier to read and understand."
+            },
+            {
+                "question": "What is the purpose of revising and editing an essay?",
+                "options": ["To make the essay shorter", "To improve the clarity, coherence, and accuracy of the essay", "To make the essay more complicated", "To avoid getting feedback from others"],
+                "answer": "To improve the clarity, coherence, and accuracy of the essay"
+            }
+
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            const questionEl = document.getElementById("question");
+            const optionsEl = document.getElementById("options");
+
+            const currentQuiz = quizData[currentQuestion];
+
+            questionEl.textContent = currentQuiz.question;
+            optionsEl.innerHTML = "";
+
+            currentQuiz.options.forEach(option => {
+                const li = document.createElement("li");
+                li.classList.add("option");
+                li.textContent = option;
+                li.onclick = () => selectOption(li);
+                optionsEl.appendChild(li);
+            });
+        }
+
+        function selectOption(selectedOption) {
+            const options = document.querySelectorAll(".option");
+            options.forEach(option => option.style.background = "rgba(44, 62, 80, 0.05)");
+            selectedOption.style.background = "var(--accent-green)";
+            selectedOption.style.color = "white";
+
+            if (selectedOption.textContent === quizData[currentQuestion].answer) {
+                score++;
+            }
+        }
+
+        function loadNextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuiz();
+            } else {
+                alert(`Score is ${score}/${quizData.length}`);
+                document.getElementById("quiz").style.display = "none";
+            }
+        }
+
+        loadQuiz();
+    </script>
+</body>
+
+</html>
+
+</html>

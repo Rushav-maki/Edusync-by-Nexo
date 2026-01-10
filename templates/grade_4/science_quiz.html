@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bank - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --background-beige: #F5E6CA;
+            --accent-green: #2563EB;
+            --text-dark: #2C3E50;
+            --button-hover: #219651;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-right: 3px solid var(--accent-green);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .question {
+            margin: 1.5rem 0;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option {
+            background: rgba(44, 62, 80, 0.05);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .submit-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: block;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--button-hover);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <ul class="nav-list">
+            <li class="nav-item" onclick="location.href='/'">🏠 Home</li>
+            <li class="nav-item" onclick="location.href='/grade_tracker'">📊 Grade Dashboard</li>
+            <li class="nav-item" onclick="location.href='/syllabus'">📚 Textbooks</li>
+            <li class="nav-item" onclick="location.href='/quiz'">📝 Quiz Bank</li>
+            <li class="nav-item" onclick="location.href='/ai_tutor'">🤖 AI Assistant</li>
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <h1>Quiz Bank</h1>
+
+        <div id="quiz">
+            <p class="question" id="question">Question goes here...</p>
+            <ul class="options" id="options">
+            </ul>
+            <button class="submit-btn" onclick="loadNextQuestion()">Next Question</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const quizData = [
+            {
+                "question": "Which of the following is NOT a natural phenomena?",
+                "options": ["Earthquake", "Volcanic eruption", "Tsunami", "Artificial rain"],
+                "answer": "Artificial rain"
+            },
+            {
+                "question": "What causes day and night on Earth?",
+                "options": ["The Earth's rotation on its axis", "The Earth's revolution around the Sun", "The Moon's rotation around the Earth", "The Sun's rotation on its axis"],
+                "answer": "The Earth's rotation on its axis"
+            },
+            {
+                "question": "Which natural phenomenon is responsible for the formation of rainbows?",
+                "options": ["Reflection of light", "Refraction of light", "Dispersion of light", "Scattering of light"],
+                "answer": "Dispersion of light"
+            },
+            {
+                "question": "What causes the tides in the ocean?",
+                "options": ["The gravitational pull of the Sun", "The gravitational pull of the Moon", "The Earth's rotation", "The Earth's revolution"],
+                "answer": "The gravitational pull of the Moon"
+            },
+            {
+                "question": "Which natural phenomenon is responsible for the formation of clouds?",
+                "options": ["Evaporation", "Condensation", "Precipitation", "Sublimation"],
+                "answer": "Condensation"
+            },
+            {
+                "question": "What causes the wind to blow?",
+                "options": ["Differences in air pressure", "The Earth's rotation", "The gravitational pull of the Sun", "The gravitational pull of the Moon"],
+                "answer": "Differences in air pressure"
+            },
+            {
+                "question": "Which natural phenomenon is responsible for the formation of auroras?",
+                "options": ["Solar flares", "Cosmic rays", "The Earth's magnetic field", "The Earth's atmosphere"],
+                "answer": "The Earth's magnetic field"
+            },
+            {
+                "question": "What causes the seasons on Earth?",
+                "options": ["The Earth's rotation on its axis", "The Earth's revolution around the Sun", "The Earth's tilt on its axis", "The distance between the Earth and the Sun"],
+                "answer": "The Earth's tilt on its axis"
+            },
+            {
+                "question": "Which natural phenomenon is responsible for the formation of earthquakes?",
+                "options": ["The movement of tectonic plates", "Volcanic eruptions", "The gravitational pull of the Moon", "The impact of asteroids"],
+                "answer": "The movement of tectonic plates"
+            },
+            {
+                "question": "What causes the phenomenon of lightning?",
+                "options": ["The collision of ice crystals in clouds", "The accumulation of static electricity in clouds", "The release of energy from the Sun", "The interaction of the Earth's magnetic field with solar wind"],
+                "answer": "The accumulation of static electricity in clouds"
+            }, {
+                "question": "Which of the following is the first step in the scientific method?",
+                "options": ["Formulating a hypothesis", "Making observations", "Designing the experiment", "Analyzing the results"],
+                "answer": "Making observations"
+            },
+            {
+                "question": "What is a hypothesis?",
+                "options": ["A guess about the outcome of an experiment", "A proven fact", "A scientific law", "A conclusion"],
+                "answer": "A guess about the outcome of an experiment"
+            },
+            {
+                "question": "What is the purpose of a control group in an experiment?",
+                "options": ["To ensure that the experiment is ethical", "To provide a basis for comparison", "To test the hypothesis", "To analyze the results"],
+                "answer": "To provide a basis for comparison"
+            },
+            {
+                "question": "What is a variable?",
+                "options": ["A factor that can change in an experiment", "A proven fact", "A scientific law", "A conclusion"],
+                "answer": "A factor that can change in an experiment"
+            },
+            {
+                "question": "What is the purpose of collecting data in an experiment?",
+                "options": ["To prove the hypothesis", "To test the hypothesis", "To analyze the results", "To make observations"],
+                "answer": "To analyze the results"
+            },
+            {
+                "question": "What is the purpose of analyzing the results of an experiment?",
+                "options": ["To prove the hypothesis", "To test the hypothesis", "To draw conclusions", "To make observations"],
+                "answer": "To draw conclusions"
+            },
+            {
+                "question": "What is a conclusion?",
+                "options": ["A summary of the results of an experiment", "A proven fact", "A scientific law", "A guess about the outcome of an experiment"],
+                "answer": "A summary of the results of an experiment"
+            },
+            {
+                "question": "What is a scientific law?",
+                "options": ["A proven fact", "A conclusion that has been supported by many experiments", "A guess about the outcome of an experiment", "A summary of the results of an experiment"],
+                "answer": "A conclusion that has been supported by many experiments"
+            },
+            {
+                "question": "What is the difference between a scientific theory and a scientific law?",
+                "options": ["A scientific theory is a proven fact, while a scientific law is a guess.", "A scientific theory is a guess, while a scientific law is a proven fact.", "A scientific theory is supported by more evidence than a scientific law.", "A scientific law is supported by more evidence than a scientific theory."],
+                "answer": "A scientific theory is supported by more evidence than a scientific law."
+            },
+            {
+                "question": "Which of the following is NOT a step in the scientific method?",
+                "options": ["Formulating a hypothesis", "Making observations", "Designing the experiment", "Proving the hypothesis"],
+                "answer": "Proving the hypothesis"
+            }
+
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            const questionEl = document.getElementById("question");
+            const optionsEl = document.getElementById("options");
+
+            const currentQuiz = quizData[currentQuestion];
+
+            questionEl.textContent = currentQuiz.question;
+            optionsEl.innerHTML = "";
+
+            currentQuiz.options.forEach(option => {
+                const li = document.createElement("li");
+                li.classList.add("option");
+                li.textContent = option;
+                li.onclick = () => selectOption(li);
+                optionsEl.appendChild(li);
+            });
+        }
+
+        function selectOption(selectedOption) {
+            const options = document.querySelectorAll(".option");
+            options.forEach(option => option.style.background = "rgba(44, 62, 80, 0.05)");
+            selectedOption.style.background = "var(--accent-green)";
+            selectedOption.style.color = "white";
+
+            if (selectedOption.textContent === quizData[currentQuestion].answer) {
+                score++;
+            }
+        }
+
+        function loadNextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuiz();
+            } else {
+                alert(`Score is ${score}/${quizData.length}`);
+                document.getElementById("quiz").style.display = "none";
+            }
+        }
+
+        loadQuiz();
+    </script>
+</body>
+
+</html>
+
+</html>

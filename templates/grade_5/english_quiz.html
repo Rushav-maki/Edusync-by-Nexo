@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bank - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --background-beige: #F5E6CA;
+            --accent-green: #2563EB;
+            --text-dark: #2C3E50;
+            --button-hover: #219651;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-right: 3px solid var(--accent-green);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .question {
+            margin: 1.5rem 0;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option {
+            background: rgba(44, 62, 80, 0.05);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .submit-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: block;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--button-hover);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <ul class="nav-list">
+            <li class="nav-item" onclick="location.href='/'">🏠 Home</li>
+            <li class="nav-item" onclick="location.href='/grade_tracker'">📊 Grade Dashboard</li>
+            <li class="nav-item" onclick="location.href='/syllabus'">📚 Textbooks</li>
+            <li class="nav-item" onclick="location.href='/quiz'">📝 Quiz Bank</li>
+            <li class="nav-item" onclick="location.href='/ai_tutor'">🤖 AI Assistant</li>
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <h1>Quiz Bank</h1>
+
+        <div id="quiz">
+            <p class="question" id="question">Question goes here...</p>
+            <ul class="options" id="options">
+            </ul>
+            <button class="submit-btn" onclick="loadNextQuestion()">Next Question</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const quizData = [
+            {
+                "question": "What is the main idea of the poem 'Tree Leaves'?",
+                "options": ["The beauty of trees in spring", "The cycle of nature and seasons", "The joy of playing in fallen leaves", "The importance of trees for the environment"],
+                "answer": "The cycle of nature and seasons"
+            },
+            {
+                "question": "In the story 'Kumari's First Day at Saraswati Basic School', how does Kumari feel on her first day?",
+                "options": ["Excited and nervous", "Happy and confident", "Scared and lonely", "Bored and uninterested"],
+                "answer": "Excited and nervous"
+            },
+            {
+                "question": "What is the purpose of a preface in a book?",
+                "options": ["To summarize the main points of the book", "To introduce the author and the book's purpose", "To provide a detailed outline of the book's content", "To acknowledge the people who helped in making the book"],
+                "answer": "To introduce the author and the book's purpose"
+            },
+            {
+                "question": "The word 'authentic' as used in the preface means:",
+                "options": ["Original and genuine", "Interesting and engaging", "Simple and easy to understand", "Educational and informative"],
+                "answer": "Original and genuine"
+            },
+            {
+                "question": "What is the primary focus of the English Grade 5 textbook as stated in the preface?",
+                "options": ["To teach advanced grammar rules", "To develop fundamental literacy and life skills", "To prepare students for higher education", "To introduce students to various literary genres"],
+                "answer": "To develop fundamental literacy and life skills"
+            },
+            {
+                "question": "In the poem 'How I am Made', what is the function of the heart?",
+                "options": ["To help us think and learn", "To pump blood to all parts of the body", "To allow us to breathe in air", "To help us move and jump"],
+                "answer": "To pump blood to all parts of the body"
+            },
+            {
+                "question": "What is the main purpose of the 'Let's Protect Ourselves from COVID-19' section?",
+                "options": ["To provide a historical overview of the pandemic", "To educate students on safety measures against COVID-19", "To share personal stories of people affected by COVID-19", "To encourage students to research more about COVID-19"],
+                "answer": "To educate students on safety measures against COVID-19"
+            },
+            {
+                "question": "The Hong Kong Book Fair is primarily about:",
+                "options": ["Promoting tourism in Hong Kong", "Showcasing and selling books and publications", "Organizing cultural events and workshops", "Providing a platform for authors to connect with readers"],
+                "answer": "Showcasing and selling books and publications"
+            },
+            {
+                "question": "What is the main lesson Moe learns in the story 'Moe's Apology'?",
+                "options": ["The importance of honesty and apologizing for mistakes", "The value of family heirlooms and sentimental objects", "The consequences of breaking valuable items", "The difficulty of repairing broken things"],
+                "answer": "The importance of honesty and apologizing for mistakes"
+            },
+            {
+                "question": "The phrase 'It is never too late' in Moe's story conveys that:",
+                "options": ["There is always a chance to correct a mistake", "Time is not important when it comes to learning", "We should not dwell on our mistakes", "Apologies are more meaningful when they are immediate"],
+                "answer": "There is always a chance to correct a mistake"
+            }
+
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            const questionEl = document.getElementById("question");
+            const optionsEl = document.getElementById("options");
+
+            const currentQuiz = quizData[currentQuestion];
+
+            questionEl.textContent = currentQuiz.question;
+            optionsEl.innerHTML = "";
+
+            currentQuiz.options.forEach(option => {
+                const li = document.createElement("li");
+                li.classList.add("option");
+                li.textContent = option;
+                li.onclick = () => selectOption(li);
+                optionsEl.appendChild(li);
+            });
+        }
+
+        function selectOption(selectedOption) {
+            const options = document.querySelectorAll(".option");
+            options.forEach(option => option.style.background = "rgba(44, 62, 80, 0.05)");
+            selectedOption.style.background = "var(--accent-green)";
+            selectedOption.style.color = "white";
+
+            if (selectedOption.textContent === quizData[currentQuestion].answer) {
+                score++;
+            }
+        }
+
+        function loadNextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuiz();
+            } else {
+                alert(`Score is ${score}/${quizData.length}`);
+                document.getElementById("quiz").style.display = "none";
+            }
+        }
+
+        loadQuiz();
+    </script>
+</body>
+
+</html>
+
+</html>

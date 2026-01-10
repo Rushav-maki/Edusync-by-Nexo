@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bank - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --background-beige: #F5E6CA;
+            --accent-green: #2563EB;
+            --text-dark: #2C3E50;
+            --button-hover: #219651;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-right: 3px solid var(--accent-green);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .question {
+            margin: 1.5rem 0;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option {
+            background: rgba(44, 62, 80, 0.05);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .submit-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: block;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--button-hover);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <ul class="nav-list">
+            <li class="nav-item" onclick="location.href='/'">🏠 Home</li>
+            <li class="nav-item" onclick="location.href='/grade_tracker'">📊 Grade Dashboard</li>
+            <li class="nav-item" onclick="location.href='/syllabus'">📚 Textbooks</li>
+            <li class="nav-item" onclick="location.href='/quiz'">📝 Quiz Bank</li>
+            <li class="nav-item" onclick="location.href='/ai_tutor'">🤖 AI Assistant</li>
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <h1>Quiz Bank</h1>
+
+        <div id="quiz">
+            <p class="question" id="question">Question goes here...</p>
+            <ul class="options" id="options">
+            </ul>
+            <button class="submit-btn" onclick="loadNextQuestion()">Next Question</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const quizData = [
+            {
+                "question": "What is the place value of the digit 7 in the number 48,69,45,307?",
+                "options": ["700", "7,000", "70,000", "700,000"],
+                "answer": "7,000"
+            },
+            {
+                "question": "Which of the following is the expanded form of the number 2,54,38,287?",
+                "options": [
+                    "2×1,00,00,000 + 5×10,00,000 + 4×1,00,000 + 3×10,000 + 8×1,000 + 2×100 + 8×10 + 7×1",
+                    "2×10,00,000 + 5×1,00,000 + 4×10,000 + 3×1,000 + 8×100 + 2×10 + 8×1",
+                    "2×1,00,000 + 5×10,000 + 4×1,000 + 3×100 + 8×10 + 2×1",
+                    "2×10,00,000 + 5×1,00,000 + 4×10,000 + 8×1,000 + 2×100 + 8×10 + 7×1"
+                ],
+                "answer": "2×1,00,00,000 + 5×10,00,000 + 4×1,00,000 + 3×10,000 + 8×1,000 + 2×100 + 8×10 + 7×1"
+            },
+            {
+                "question": "15 crore 35 lakh 63 thousand and 5 can be written in numerals as:",
+                "options": ["15,35,63,005", "15,35,063,005", "15,35,63,05", "15,35,63,0005"],
+                "answer": "15,35,63,005"
+            },
+            {
+                "question": "What is the sum of the place values of the digits 3 and 8 in the number 78,49,65,308?",
+                "options": ["80,00,300", "80,03,000", "8,00,030", "8,00,300"],
+                "answer": "8,00,300"
+            },
+            {
+                "question": "Which of the following is the expanded form of the number 35,40,69,481?",
+                "options": [
+                    "3×10,00,00,000 + 5×1,00,00,000 + 4×10,00,000 + 6×10,000 + 9×1,000 + 4×100 + 8×10 + 1×1",
+                    "3×1,00,00,000 + 5×10,00,000 + 4×1,00,000 + 6×10,000 + 9×1,000 + 4×100 + 8×10 + 1×1",
+                    "3×10,00,000 + 5×1,00,000 + 4×10,000 + 6×1,000 + 9×100 + 4×10 + 8×1",
+                    "3×1,00,00,000 + 5×10,00,000 + 4×1,00,000 + 6×10,000 + 9×1,000 + 4×100 + 8×10 + 1"
+                ],
+                "answer": "3×1,00,00,000 + 5×10,00,000 + 4×1,00,000 + 6×10,000 + 9×1,000 + 4×100 + 8×10 + 1×1"
+            },
+            {
+                "question": "In the number 18,32,40,587, what is the difference between the place value and face value of the digit 3?",
+                "options": ["29,99,700", "29,99,970", "3,00,000", "2,99,700"],
+                "answer": "2,99,700"
+            },
+            {
+                "question": "Which of the following is the numeral form of \"ninety-nine crore nine lakh ninety-nine thousand nine hundred ninety-nine\"?",
+                "options": ["99,09,99,999", "99,99,99,999", "99,90,99,999", "99,99,90,999"],
+                "answer": "99,09,99,999"
+            },
+            {
+                "question": "What is the product of the face values of the digits 4 and 9 in the number 64,80,12,059?",
+                "options": ["36", "13", "45", "54"],
+                "answer": "36"
+            },
+            {
+                "question": "The number 7,25,43,268 can be written in words as:",
+                "options": [
+                    "Seven crore twenty-five lakh forty-three thousand two hundred sixty-eight",
+                    "Seven lakh twenty-five thousand four hundred thirty-two hundred sixty-eight",
+                    "Seven crore twenty-five thousand four hundred thirty-two hundred sixty-eight",
+                    "Seven crore twenty-five lakh forty-three thousand two hundred sixty"
+                ],
+                "answer": "Seven crore twenty-five lakh forty-three thousand two hundred sixty-eight"
+            },
+            {
+                "question": "In the number 5,42,16,783, which digit has the same face value and place value?",
+                "options": ["5", "4", "2", "3"],
+                "answer": "2"
+            },{
+                "question": "An angle measuring more than 90 degrees but less than 180 degrees is called:",
+                "options": ["Acute angle", "Right angle", "Obtuse angle", "Straight angle"],
+                "answer": "Obtuse angle"
+            },
+            {
+                "question": "Two lines that intersect at a 90-degree angle are called:",
+                "options": ["Parallel lines", "Perpendicular lines", "Intersecting lines", "Concurrent lines"],
+                "answer": "Perpendicular lines"
+            },
+            {
+                "question": "Which of the following is NOT a property of a square?",
+                "options": ["All sides are equal", "All angles are equal", "Diagonals are equal", "Diagonals bisect each other at right angles"],
+                "answer": "Diagonals are equal"
+            },
+            {
+                "question": "The perimeter of a rectangle with length 8 cm and breadth 5 cm is:",
+                "options": ["13 cm", "26 cm", "40 cm", "80 cm"],
+                "answer": "26 cm"
+            },
+            {
+                "question": "The area of a square with side 6 cm is:",
+                "options": ["12 cm²", "24 cm²", "36 cm²", "72 cm²"],
+                "answer": "36 cm²"
+            },
+            {
+                "question": "A triangle with all three sides of different lengths is called:",
+                "options": ["Equilateral triangle", "Isosceles triangle", "Scalene triangle", "Right-angled triangle"],
+                "answer": "Scalene triangle"
+            },
+            {
+                "question": "The volume of a cuboid with length 4 cm, breadth 3 cm, and height 2 cm is:",
+                "options": ["9 cm³", "12 cm³", "24 cm³", "48 cm³"],
+                "answer": "24 cm³"
+            },
+            {
+                "question": "Which of the following is a solid object?",
+                "options": ["Circle", "Square", "Cube", "Triangle"],
+                "answer": "Cube"
+            },
+            {
+                "question": "The distance around a circle is called its:",
+                "options": ["Area", "Circumference", "Diameter", "Radius"],
+                "answer": "Circumference"
+            },
+            {
+                "question": "Two angles whose sum is 90 degrees are called:",
+                "options": ["Complementary angles", "Supplementary angles", "Adjacent angles", "Vertical angles"],
+                "answer": "Complementary angles"
+            }
+
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            const questionEl = document.getElementById("question");
+            const optionsEl = document.getElementById("options");
+
+            const currentQuiz = quizData[currentQuestion];
+
+            questionEl.textContent = currentQuiz.question;
+            optionsEl.innerHTML = "";
+
+            currentQuiz.options.forEach(option => {
+                const li = document.createElement("li");
+                li.classList.add("option");
+                li.textContent = option;
+                li.onclick = () => selectOption(li);
+                optionsEl.appendChild(li);
+            });
+        }
+
+        function selectOption(selectedOption) {
+            const options = document.querySelectorAll(".option");
+            options.forEach(option => option.style.background = "rgba(44, 62, 80, 0.05)");
+            selectedOption.style.background = "var(--accent-green)";
+            selectedOption.style.color = "white";
+
+            if (selectedOption.textContent === quizData[currentQuestion].answer) {
+                score++;
+            }
+        }
+
+        function loadNextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuiz();
+            } else {
+                alert(`Score is ${score}/${quizData.length}`);
+                document.getElementById("quiz").style.display = "none";
+            }
+        }
+
+        loadQuiz();
+    </script>
+</body>
+
+</html>
+
+</html>

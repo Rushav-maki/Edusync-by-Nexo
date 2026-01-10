@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bank - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --background-beige: #F5E6CA;
+            --accent-green: #2563EB;
+            --text-dark: #2C3E50;
+            --button-hover: #219651;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-right: 3px solid var(--accent-green);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .question {
+            margin: 1.5rem 0;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option {
+            background: rgba(44, 62, 80, 0.05);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .submit-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: block;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--button-hover);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <ul class="nav-list">
+            <li class="nav-item" onclick="location.href='index.html'">🏠 Home</li>
+            <li class="nav-item" onclick="location.href='grade tracker.html'">📊 Grade Dashboard</li>
+            <li class="nav-item" onclick="location.href='syllabus.html'">📚 Textbooks</li>
+            <li class="nav-item" onclick="location.href='quiz.html'">📝 Quiz Bank</li>
+            <li class="nav-item" onclick="location.href='ai tutor.html'">🤖 AI Assistant</li>
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <h1>Quiz Bank</h1>
+
+        <div id="quiz">
+            <p class="question" id="question">Question goes here...</p>
+            <ul class="options" id="options">
+            </ul>
+            <button class="submit-btn" onclick="loadNextQuestion()">Next Question</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const quizData = [
+            {
+                "question": "Which of the following is NOT a primary purpose of research writing?",
+                "options": ["To inform", "To persuade", "To entertain with fictional stories", "To analyze"],
+                "answer": "To entertain with fictional stories"
+            },
+            {
+                "question": "What is a thesis statement in research writing?",
+                "options": ["A summary of the research findings", "The main argument or claim of the paper", "A list of sources used", "A background introduction to the topic"],
+                "answer": "The main argument or claim of the paper"
+            },
+            {
+                "question": "Which of the following is a crucial step in the research process?",
+                "options": ["Plagiarizing information from online sources", "Citing sources properly", "Avoiding peer review", "Ignoring opposing viewpoints"],
+                "answer": "Citing sources properly"
+            },
+            {
+                "question": "What is the purpose of a literature review in research writing?",
+                "options": ["To summarize all existing information on a topic", "To demonstrate the author's knowledge of the field and identify gaps in research", "To present the author's personal opinions on a topic", "To avoid using any outside sources"],
+                "answer": "To demonstrate the author's knowledge of the field and identify gaps in research"
+            },
+            {
+                "question": "Which of the following is a common citation style?",
+                "options": ["Comic Sans", "MLA", "Papyrus", "Wingdings"],
+                "answer": "MLA"
+            },
+            {
+                "question": "What is plagiarism?",
+                "options": ["Properly citing sources", "Presenting someone else's work as your own", "Conducting original research", "Collaborating with other researchers"],
+                "answer": "Presenting someone else's work as your own"
+            },
+            {
+                "question": "What is the purpose of an abstract in a research paper?",
+                "options": ["To provide a brief summary of the paper", "To introduce the topic", "To present the research findings", "To list the references"],
+                "answer": "To provide a brief summary of the paper"
+            },
+            {
+                "question": "Which of the following is a reliable source for research?",
+                "options": ["A personal blog", "A peer-reviewed journal article", "A Wikipedia entry", "A social media post"],
+                "answer": "A peer-reviewed journal article"
+            },
+            {
+                "question": "What is data analysis in research?",
+                "options": ["Ignoring all the data collected", "Interpreting the data to draw conclusions", "Making up data to support your hypothesis", "Avoiding any statistical methods"],
+                "answer": "Interpreting the data to draw conclusions"
+            },
+            {
+                "question": "What is the importance of peer review in research?",
+                "options": ["To ensure the quality and validity of research", "To promote plagiarism", "To discourage publication", "To increase bias in research"],
+                "answer": "To ensure the quality and validity of research"
+            }, {
+                "question": "What is the primary goal of literary criticism?",
+                "options": ["To summarize the plot of a literary work", "To interpret and evaluate a literary work", "To write a new literary work", "To memorize literary works"],
+                "answer": "To interpret and evaluate a literary work"
+            },
+            {
+                "question": "Which of the following is NOT a common approach to literary criticism?",
+                "options": ["Formalism", "Biographical criticism", "Ignoring the text altogether", "Feminist criticism"],
+                "answer": "Ignoring the text altogether"
+            },
+            {
+                "question": "What does formalism focus on in literary analysis?",
+                "options": ["The author's life and intentions", "The text itself, including its form and structure", "The historical context of the work", "The reader's personal response to the work"],
+                "answer": "The text itself, including its form and structure"
+            },
+            {
+                "question": "What does biographical criticism examine?",
+                "options": ["The author's life and how it relates to their work", "The text itself", "The historical period", "The reader's interpretation"],
+                "answer": "The author's life and how it relates to their work"
+            },
+            {
+                "question": "What does historical criticism consider?",
+                "options": ["The historical and cultural context of a literary work", "The author's personal life", "The formal elements of the text", "The reader's subjective experience"],
+                "answer": "The historical and cultural context of a literary work"
+            },
+            {
+                "question": "What is the focus of feminist criticism?",
+                "options": ["Gender roles and representations in literature", "The author's biography", "The formal structure of the text", "The historical background"],
+                "answer": "Gender roles and representations in literature"
+            },
+            {
+                "question": "What is the purpose of psychoanalytic criticism?",
+                "options": ["To apply psychoanalytic theories to interpret literature", "To analyze the historical context", "To focus on the formal elements", "To ignore the author's intentions"],
+                "answer": "To apply psychoanalytic theories to interpret literature"
+            },
+            {
+                "question": "What does Marxist criticism examine?",
+                "options": ["Social class and economic issues in literature", "Gender roles", "The author's psychology", "The formal aspects of the text"],
+                "answer": "Social class and economic issues in literature"
+            },
+            {
+                "question": "What is reader-response criticism concerned with?",
+                "options": ["The reader's active role in creating meaning", "The author's biography", "The historical context", "The formal elements"],
+                "answer": "The reader's active role in creating meaning"
+            },
+            {
+                "question": "What is the importance of literary criticism?",
+                "options": ["It limits interpretations of literature.", "It enriches our understanding and appreciation of literature.", "It makes literature more confusing.", "It focuses only on summarizing plots."],
+                "answer": "It enriches our understanding and appreciation of literature."
+            }
+
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            const questionEl = document.getElementById("question");
+            const optionsEl = document.getElementById("options");
+
+            const currentQuiz = quizData[currentQuestion];
+
+            questionEl.textContent = currentQuiz.question;
+            optionsEl.innerHTML = "";
+
+            currentQuiz.options.forEach(option => {
+                const li = document.createElement("li");
+                li.classList.add("option");
+                li.textContent = option;
+                li.onclick = () => selectOption(li);
+                optionsEl.appendChild(li);
+            });
+        }
+
+        function selectOption(selectedOption) {
+            const options = document.querySelectorAll(".option");
+            options.forEach(option => option.style.background = "rgba(44, 62, 80, 0.05)");
+            selectedOption.style.background = "var(--accent-green)";
+            selectedOption.style.color = "white";
+
+            if (selectedOption.textContent === quizData[currentQuestion].answer) {
+                score++;
+            }
+        }
+
+        function loadNextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuiz();
+            } else {
+                alert(`Score is ${score}/${quizData.length}`);
+                document.getElementById("quiz").style.display = "none";
+            }
+        }
+
+        loadQuiz();
+    </script>
+</body>
+
+</html>
+
+</html>

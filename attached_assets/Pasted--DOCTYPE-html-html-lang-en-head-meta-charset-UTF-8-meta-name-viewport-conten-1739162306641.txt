@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tutor - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --accent-green: #3b82f6;
+            --background: white;
+            --text-dark: #2C3E50;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--background);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: var(--primary-blue);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 1rem;
+            border-right: 2px solid var(--accent-green);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 0.9rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        .chat-container {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            max-height: calc(100vh - 4rem);
+        }
+
+        .chat-box {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+
+        .chat-input {
+            position: fixed;
+            bottom: 0;
+            left: 220px;
+            width: calc(100% - 220px);
+            padding: 12px;
+            background: white;
+            border-top: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .send-button {
+            padding: 12px 24px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .send-button:hover {
+            background: var(--accent-green);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <h1>EduSync</h1>
+            <div class="alert-badge">
+                🤖 AI Learning Assistant
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item" onclick="location.href='index.html'">🏠 Home</li>
+                <li class="nav-item" onclick="location.href='grade tracker.html'">📊 Grades</li>
+                <li class="nav-item" onclick="location.href='syllabus.html'">📚 Textbooks</li>
+                <li class="nav-item" onclick="location.href='quiz.html'">📝 Quiz Bank</li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="chat-container">
+                <div id="chat-box" class="chat-box"></div>
+            </div>
+        </main>
+
+        <div class="chat-input">
+            <input type="text" id="user-input" placeholder="Ask me anything..." />
+            <button class="send-button" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+</body>
+</html>

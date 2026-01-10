@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bank</title>
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --accent-green: #3b82f6;
+            --background: white;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            grid-template-rows: auto 1fr;
+            min-height: 100vh;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: var(--primary-blue);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 1.5rem;
+            border-right: 3px solid var(--accent-green);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .main-content {
+            padding: 2rem;
+            background: var(--background-beige);
+        }
+
+        .grade-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .quiz-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .quiz-button {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-button:hover {
+            background: #219651;
+            transform: scale(1.05);
+        }
+
+        .filter-section {
+            margin-bottom: 2rem;
+            text-align: right;
+        }
+
+        .filter-select {
+            padding: 0.8rem;
+            border-radius: 6px;
+            border: 2px solid var(--accent-green);
+            background: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-select:hover {
+            border-color: #219651;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(39, 174, 96, 0.2);
+        }
+
+        .home-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <button onclick="location.href='/'" class="home-button">🏠 Back to Home</button>
+            <h1>Quiz Bank</h1>
+            <div class="alert-badge">📚 Educational Year 2081</div>
+        </header>
+
+        <nav class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item" onclick="location.href='/grade_tracker'">📊 Grade Dashboard</li>
+                <li class="nav-item" onclick="location.href='/syllabus'">📚 Textbooks</li>
+                <li class="nav-item" onclick="location.href='/quiz'">📝 Quiz Bank</li>
+                <li class="nav-item" onclick="location.href='/ai_tutor'">🤖 AI Assistant</li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div id="gradeFilter" class="filter-section">
+                <select onchange="filterByGrade(this.value)" class="filter-select">
+                    <option value="all">All Grades</option>
+                    <option value="3">Grade 3</option>
+                    <option value="4">Grade 4</option>
+                    <option value="5">Grade 5</option>
+                    <option value="6">Grade 6</option>
+                    <option value="7">Grade 7</option>
+                    <option value="8">Grade 8</option>
+                    <option value="9">Grade 9</option>
+                    <option value="10">Grade 10</option>
+                </select>
+            </div>
+
+            <div id="quizContainer">
+                <!-- Grade 3 -->
+                <div class="grade-section" data-grade="3">
+                    <h2>Grade 3</h2>
+                    <div class="subject-grid">
+                        <div class="quiz-card">
+                            <h3>Mathematics</h3>
+                            <p>Basic arithmetic and problem solving</p>
+                            <a href="/quiz/3/maths"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>English</h3>
+                            <p>Grammar and vocabulary</p>
+                            <a href="/quiz/3/english"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Science</h3>
+                            <p>Basic science concepts</p>
+                            <a href="/quiz/3/science"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Nepali</h3>
+                            <p>Basic language skills</p>
+                            <a href="/quiz/3/nepali"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Social Studies</h3>
+                            <p>Our community and culture</p>
+                            <a href="/quiz/3/social"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade 4-10 sections with all subjects -->
+                <div class="grade-section" data-grade="4">
+                    <h2>Grade 4</h2>
+                    <div class="subject-grid">
+                        <!-- Similar structure for Grade 4 subjects -->
+                        <div class="quiz-card">
+                            <h3>Mathematics</h3>
+                            <p>Advanced arithmetic and geometry</p>
+                            <a href="/quiz/4/maths"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Science & Technology</h3>
+                            <p>Natural phenomena and experiments</p>
+                            <a href="/quiz/4/science"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>English</h3>
+                            <p>Reading and writing skills</p>
+                            <a href="/quiz/4/english"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Social Studies</h3>
+                            <p>Human values and society</p>
+                            <a href="/quiz/4/social"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade 5 -->
+                <div class="grade-section" data-grade="5">
+                    <h2>Grade 5</h2>
+                    <div class="subject-grid">
+                        <div class="quiz-card">
+                            <h3>Mathematics</h3>
+                            <p>Advanced mathematics concepts</p>
+                            <a href="/quiz/5/maths"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Science</h3>
+                            <p>Scientific concepts and experiments</p>
+                            <a href="/quiz/5/science"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>English</h3>
+                            <p>Advanced language skills</p>
+                            <a href="/quiz/5/english"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Social Studies</h3>
+                            <p>Society and environment</p>
+                            <a href="/quiz/5/social"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade 6 -->
+                <div class="grade-section" data-grade="6">
+                    <h2>Grade 6</h2>
+                    <div class="subject-grid">
+                        <div class="quiz-card">
+                            <h3>Mathematics</h3>
+                            <p>Algebra basics, geometry, and data handling</p>
+                            <a href="/quiz/6/maths"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Science & Technology</h3>
+                            <p>Physical and chemical changes, ecosystems</p>
+                            <a href="/quiz/6/science"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>English</h3>
+                            <p>Advanced grammar, literature analysis</p>
+                            <a href="/quiz/6/english"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Social Studies</h3>
+                            <p>Geography, civics, and economics</p>
+                            <a href="/quiz/6/social"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade 7 -->
+                <div class="grade-section" data-grade="7">
+                    <h2>Grade 7</h2>
+                    <div class="subject-grid">
+                        <div class="quiz-card">
+                            <h3>Mathematics</h3>
+                            <p>Linear equations, statistics, probability</p>
+                            <a href="/quiz/7/maths"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Science & Technology</h3>
+                            <p>Forces, motion, human biology</p>
+                            <a href="/quiz/7/science"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>English Literature</h3>
+                            <p>Poetry analysis, creative writing</p>
+                            <a href="/quiz/7/english"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Social Studies</h3>
+                            <p>World history, political systems</p>
+                            <a href="/quiz/7/social"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade 8 -->
+                <div class="grade-section" data-grade="8">
+                    <h2>Grade 8</h2>
+                    <div class="subject-grid">
+                        <div class="quiz-card">
+                            <h3>Mathematics</h3>
+                            <p>Quadratic equations, trigonometry basics</p>
+                            <a href="/quiz/8/maths"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Science & Technology</h3>
+                            <p>Chemical bonding, electricity, magnetism</p>
+                            <a href="/quiz/8/science"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Advanced English</h3>
+                            <p>Critical analysis, essay writing</p>
+                            <a href="/quiz/8/english"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Social Sciences</h3>
+                            <p>Economic systems, global relations</p>
+                            <a href="/quiz/8/social"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade 9 -->
+                <div class="grade-section" data-grade="9">
+                    <h2>Grade 9</h2>
+                    <div class="subject-grid">
+                        <div class="quiz-card">
+                            <h3>Advanced Mathematics</h3>
+                            <p>Complex numbers, coordinate geometry</p>
+                            <a href="/quiz/9/maths"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Physics & Chemistry</h3>
+                            <p>Mechanics, organic chemistry</p>
+                            <a href="/quiz/9/science"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Advanced Literature</h3>
+                            <p>Shakespeare, world literature</p>
+                            <a href="/quiz/9/english"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Economics & Politics</h3>
+                            <p>Macro/microeconomics, governance</p>
+                            <a href="/quiz/9/social"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grade 10 -->
+                <div class="grade-section" data-grade="10">
+                    <h2>Grade 10</h2>
+                    <div class="subject-grid">
+                        <div class="quiz-card">
+                            <h3>Higher Mathematics</h3>
+                            <p>Calculus basics, vectors, matrices</p>
+                            <a href="/quiz/10/maths"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Advanced Sciences</h3>
+                            <p>Quantum concepts, biochemistry</p>
+                            <a href="/quiz/10/science"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Advanced Language Arts</h3>
+                            <p>Research writing, literary criticism</p>
+                            <a href="/quiz/10/english"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                        <div class="quiz-card">
+                            <h3>Advanced Social Studies</h3>
+                            <p>International relations, economic policies</p>
+                            <a href="/quiz/10/social"><button class="quiz-button">Start Quiz</button></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</body>
+</html>

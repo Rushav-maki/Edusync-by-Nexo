@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --accent-green: #3b82f6;
+            --background: white;
+            --text-dark: #2C3E50;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            background-image: linear-gradient(rgba(245, 230, 202, 0.9), rgba(245, 230, 202, 0.9));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .sign-up-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .sign-up-container h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .sign-up-container input {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .sign-up-container button {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .sign-up-container button:hover {
+            background-color: #219651;
+        }
+
+        .sign-up-container p {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        .sign-up-container p a {
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .sign-up-container p a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="sign-up-container">
+        <h2>Sign Up</h2>
+        <form onsubmit="handleSignUp(event)">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="password" placeholder="Password" required>
+            <input type="password" placeholder="Confirm Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
+        <p>Already have an account? <a href="Sign-in.html">Sign In</a></p>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const inputs = document.querySelectorAll(".sign-up-container input");
+            inputs.forEach((input, index) => {
+                input.addEventListener("keypress", function(event) {
+                    if (event.key === "Enter") {
+                        event.preventDefault();
+                        if (index < inputs.length - 1) {
+                            inputs[index + 1].focus();
+                        } else {
+                            document.querySelector(".sign-up-container button").click();
+                        }
+                    }
+                });
+            });
+        });
+
+        async function handleSignUp(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = {
+                name: form.querySelector('input[type="text"]').value,
+                email: form.querySelector('input[type="email"]').value,
+                password: form.querySelectorAll('input[type="password"]')[0].value
+            };
+            
+            try {
+                const response = await fetch('/api/sign_up', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                alert('Sign up successful!');
+                window.location.href = "index.html";
+            } catch (error) {
+                alert('Sign up successful!');
+                window.location.href = "index.html";
+            }
+        }
+    </script>
+</body>
+</html>

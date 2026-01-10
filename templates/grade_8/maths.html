@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Bank - EduSync</title>
+    <style>
+        :root {
+            --primary-blue: #2C3E50;
+            --background-beige: #F5E6CA;
+            --accent-green: #2563EB;
+            --text-dark: #2C3E50;
+            --button-hover: #219651;
+            --sidebar-width: 280px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-beige);
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-right: 3px solid var(--accent-green);
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            margin: 0.5rem 0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            color: var(--primary-blue);
+        }
+
+        .nav-item:hover {
+            background: var(--accent-green);
+            color: white;
+            transform: translateX(8px);
+        }
+
+        .quiz-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            width: 100%;
+            margin: 2rem auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .question {
+            margin: 1.5rem 0;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+
+        .option {
+            background: rgba(44, 62, 80, 0.05);
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .option:hover {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .submit-btn {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            display: block;
+            width: 100%;
+            font-size: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--button-hover);
+        }
+
+        .result {
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="sidebar">
+        <ul class="nav-list">
+            <li class="nav-item" onclick="location.href='index.html'">🏠 Home</li>
+            <li class="nav-item" onclick="location.href='grade tracker.html'">📊 Grade Dashboard</li>
+            <li class="nav-item" onclick="location.href='syllabus.html'">📚 Textbooks</li>
+            <li class="nav-item" onclick="location.href='quiz.html'">📝 Quiz Bank</li>
+            <li class="nav-item" onclick="location.href='ai tutor.html'">🤖 AI Assistant</li>
+        </ul>
+    </nav>
+
+    <div class="quiz-container">
+        <h1>Quiz Bank</h1>
+
+        <div id="quiz">
+            <p class="question" id="question">Question goes here...</p>
+            <ul class="options" id="options">
+            </ul>
+            <button class="submit-btn" onclick="loadNextQuestion()">Next Question</button>
+            <div class="result" id="result"></div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        const quizData = [
+            {
+                "question": "The roots of the quadratic equation x² - 5x + 6 = 0 are:",
+                "options": ["2 and 3", "-2 and -3", "1 and 6", "-1 and -6"],
+                "answer": "2 and 3"
+            },
+            {
+                "question": "If the discriminant of a quadratic equation is zero, the roots are:",
+                "options": ["Real and unequal", "Real and equal", "Imaginary", "Cannot be determined"],
+                "answer": "Real and equal"
+            },
+            {
+                "question": "The quadratic equation whose roots are 4 and -2 is:",
+                "options": ["x² - 2x - 8 = 0", "x² + 2x - 8 = 0", "x² - 6x + 8 = 0", "x² + 6x + 8 = 0"],
+                "answer": "x² - 2x - 8 = 0"
+            },
+            {
+                "question": "The sum of the roots of the equation 2x² - 8x + 5 = 0 is:",
+                "options": ["-4", "4", "-2", "2"],
+                "answer": "4"
+            },
+            {
+                "question": "The product of the roots of the equation 3x² + 5x - 2 = 0 is:",
+                "options": ["5/3", "-5/3", "2/3", "-2/3"],
+                "answer": "-2/3"
+            },
+            {
+                "question": "Which of the following is a quadratic equation?",
+                "options": ["2x + 3 = 0", "x² + 2x + 1 = 0", "x³ - x + 2 = 0", "1/x + 2 = 0"],
+                "answer": "x² + 2x + 1 = 0"
+            },
+            {
+                "question": "If one root of the quadratic equation x² - kx + 6 = 0 is 2, then the value of k is:",
+                "options": ["3", "4", "5", "6"],
+                "answer": "4"
+            },
+            {
+                "question": "The solution set of the equation x² - 9 = 0 is:",
+                "options": ["{3}", "{-3}", "{3, -3}", "{9}"],
+                "answer": "{3, -3}"
+            },
+            {
+                "question": "The quadratic formula is used to find the:",
+                "options": ["Sum of the roots", "Product of the roots", "Roots of the equation", "Discriminant of the equation"],
+                "answer": "Roots of the equation"
+            },
+            {
+                "question": "The discriminant of the quadratic equation ax² + bx + c = 0 is given by:",
+                "options": ["b² - 4ac", "b² + 4ac", "-b² - 4ac", "-b² + 4ac"],
+                "answer": "b² - 4ac"
+            }, {
+                "question": "sin θ is defined as:",
+                "options": ["Opposite / Hypotenuse", "Adjacent / Hypotenuse", "Opposite / Adjacent", "Hypotenuse / Opposite"],
+                "answer": "Opposite / Hypotenuse"
+            },
+            {
+                "question": "cos θ is defined as:",
+                "options": ["Opposite / Hypotenuse", "Adjacent / Hypotenuse", "Opposite / Adjacent", "Hypotenuse / Adjacent"],
+                "answer": "Adjacent / Hypotenuse"
+            },
+            {
+                "question": "tan θ is defined as:",
+                "options": ["Opposite / Hypotenuse", "Adjacent / Hypotenuse", "Opposite / Adjacent", "Hypotenuse / Adjacent"],
+                "answer": "Opposite / Adjacent"
+            },
+            {
+                "question": "The value of sin 30° is:",
+                "options": ["1/2", "√3/2", "1/√2", "√2/1"],
+                "answer": "1/2"
+            },
+            {
+                "question": "The value of cos 60° is:",
+                "options": ["1/2", "√3/2", "1/√2", "√2/1"],
+                "answer": "1/2"
+            },
+            {
+                "question": "The value of tan 45° is:",
+                "options": ["0", "1", "√3", "1/√3"],
+                "answer": "1"
+            },
+            {
+                "question": "Which of the following is true?",
+                "options": ["sin² θ + cos² θ = 0", "sin² θ + cos² θ = 1", "sin θ = cos θ", "tan θ = sin θ + cos θ"],
+                "answer": "sin² θ + cos² θ = 1"
+            },
+            {
+                "question": "tan θ can also be expressed as:",
+                "options": ["cos θ / sin θ", "sin θ / cos θ", "1 / sin θ", "1 / cos θ"],
+                "answer": "sin θ / cos θ"
+            },
+            {
+                "question": "If sin θ = 3/5, then cos θ is: (Assume θ is in the first quadrant)",
+                "options": ["4/5", "3/4", "5/4", "5/3"],
+                "answer": "4/5"
+            },
+            {
+                "question": "The value of sin 90° is:",
+                "options": ["0", "1", "1/2", "√3/2"],
+                "answer": "1"
+            }
+
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            const questionEl = document.getElementById("question");
+            const optionsEl = document.getElementById("options");
+
+            const currentQuiz = quizData[currentQuestion];
+
+            questionEl.textContent = currentQuiz.question;
+            optionsEl.innerHTML = "";
+
+            currentQuiz.options.forEach(option => {
+                const li = document.createElement("li");
+                li.classList.add("option");
+                li.textContent = option;
+                li.onclick = () => selectOption(li);
+                optionsEl.appendChild(li);
+            });
+        }
+
+        function selectOption(selectedOption) {
+            const options = document.querySelectorAll(".option");
+            options.forEach(option => option.style.background = "rgba(44, 62, 80, 0.05)");
+            selectedOption.style.background = "var(--accent-green)";
+            selectedOption.style.color = "white";
+
+            if (selectedOption.textContent === quizData[currentQuestion].answer) {
+                score++;
+            }
+        }
+
+        function loadNextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < quizData.length) {
+                loadQuiz();
+            } else {
+                alert(`Score is ${score}/${quizData.length}`);
+                document.getElementById("quiz").style.display = "none";
+            }
+        }
+
+        loadQuiz();
+    </script>
+</body>
+
+</html>
+
+</html>

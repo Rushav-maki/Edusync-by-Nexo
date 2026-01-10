@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect with Others - EduSync</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="{{ url_for('static', filename='js/ai_popup.js') }}"></script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #3b82f6;
+            --background: #f4f6f8;
+            --text: #1e293b;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            min-height: 100vh;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            min-height: 100vh;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .chat-container {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 1rem;
+            padding: 2rem;
+            height: calc(100vh - 80px);
+        }
+
+        .subject-list {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .subject-item {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .subject-item:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .chat-area {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .message {
+            margin: 0.5rem 0;
+            padding: 0.8rem;
+            border-radius: 8px;
+            max-width: 70%;
+        }
+
+        .message.sent {
+            background: var(--primary);
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.received {
+            background: #e2e8f0;
+            margin-right: auto;
+        }
+
+        .message .username {
+            font-size: 0.8em;
+            opacity: 0.7;
+            font-weight: bold;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            gap: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .chat-input button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chat-input button:hover {
+            background: var(--secondary);
+        }
+
+        .sidebar {
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover {
+            background: #f0f0f0;
+        }
+
+        .home-button {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .home-button:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <header class="header">
+            <div class="logo">
+                <span>🎓</span>
+                EduSync
+            </div>
+        </header>
+
+        <nav class="sidebar">
+            <ul class="nav-list">
+                <li class="nav-item" onclick="location.href='/grade_tracker'">📊 Grade Tracker</li>
+                <li class="nav-item" onclick="location.href='/syllabus'">📚 Textbooks</li>
+                <li class="nav-item" onclick="location.href='/quiz'">📝 Quiz Bank</li>
+                <li class="nav-item" onclick="location.href='ai_tutor'">🤖 AI Assistant</li>
+                <li class="nav-item" onclick="location.href='/flashcards'">🎴 Flashcards</li>
+                <li class="nav-item" onclick="location.href='/connect'">👥 Connect with Others</li>
+                <li class="nav-item home-button" onclick="location.href='/'">🏠 Home</li> </ul>
+        </nav>
+
+        <main class="chat-container">
+            <div class="subject-list">
+                <h3>Subject Channels</h3>
+                <div class="subject-item active" onclick="changeChannel('Mathematics')">📐 Mathematics</div>
+                <div class="subject-item" onclick="changeChannel('Science')">🔬 Science</div>
+                <div class="subject-item" onclick="changeChannel('English')">📚 English</div>
+                <div class="subject-item" onclick="changeChannel('Social Studies')">🌍 Social Studies</div>
+                <div class="subject-item" onclick="changeChannel('General')">💭 General Chat</div>
+                <div class="subject-item" onclick="changeChannel('Nepali')">🇳🇵 Nepali</div>
+                <div class="subject-item" onclick="changeChannel('Computer')">💻 Computer</div>
+                <div class="subject-item" onclick="changeChannel('Optional Maths')">🧮 Optional Maths</div>
+            </div>
+
+            <div class="chat-area">
+                <div class="chat-header">
+                    <h3 id="current-channel">Mathematics</h3>
+                </div>
+                <div class="chat-messages" id="messages">
+                    <!-- Messages will be added here dynamically -->
+                </div>
+                <div class="chat-input">
+                    <input type="text" placeholder="Type your message..." id="message-input">
+                    <button onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentChannel = 'Mathematics';
+        const messages = {};
+        const socket = new WebSocket(`wss://${window.location.hostname}`);
+        let username = 'User' + Math.floor(Math.random() * 1000);
+
+        socket.onmessage = function(event) {
+            const data = JSON.parse(event.data);
+            if (!messages[data.channel]) {
+                messages[data.channel] = [];
+            }
+            messages[data.channel].push({
+                text: data.message,
+                sent: data.username === username,
+                username: data.username
+            });
+            if (data.channel === currentChannel) {
+                displayMessages();
+            }
+        };
+
+        // Initialize empty message arrays for each channel
+        ['Mathematics', 'Science', 'English', 'Social Studies', 'General', 'Nepali', 'Computer', 'Optional Maths'].forEach(channel => {
+            messages[channel] = [];
+        });
+
+        function changeChannel(channel) {
+            currentChannel = channel;
+            document.getElementById('current-channel').textContent = channel;
+            document.querySelectorAll('.subject-item').forEach(item => {
+                item.classList.remove('active');
+                if(item.textContent.includes(channel)) {
+                    item.classList.add('active');
+                }
+            });
+            displayMessages();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('message-input');
+            const message = input.value.trim();
+
+            if(message && socket.readyState === WebSocket.OPEN) {
+                const messageData = {
+                    channel: currentChannel,
+                    message: message,
+                    username: username
+                };
+                socket.send(JSON.stringify(messageData));
+                input.value = '';
+            }
+        }
+
+        function displayMessages() {
+            const messagesDiv = document.getElementById('messages');
+            messagesDiv.innerHTML = '';
+
+            messages[currentChannel].forEach(msg => {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${msg.sent ? 'sent' : 'received'}`;
+                messageDiv.innerHTML = `<span class="username">${msg.username}</span><br>${msg.text}`;
+                messagesDiv.appendChild(messageDiv);
+            });
+
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // Handle Enter key
+        document.getElementById('message-input').addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
