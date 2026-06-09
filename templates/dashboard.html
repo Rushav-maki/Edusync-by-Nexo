@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}EduSync - Dashboard{% endblock %}
+{% block content %}
+<div class="hero-actions" style="margin-top:0;">
+    <a class="btn-ghost-link" href="/">Landing page</a>
+    <a class="btn" href="/contact">Support</a>
+</div>
+<div class="feature-grid">
+    <div class="card reveal">
+        <h3>EDUSYNC</h3>
+        <p>Your complete digital learning companion offering personalized education, interactive lessons, and AI tutoring.</p>
+        <div class="mt-1">
+            <a class="btn btn-large" href="/grade_tracker">Get Started</a>
+        </div>
+    </div>
+
+    <div class="card reveal delay-1">
+        <img class="card-image" src="{{ url_for('static', filename='images/edu-dashboard-1.svg') }}" alt="Student dashboard visual">
+        <h3>📊 Grade Tracker</h3>
+        <p>Track your academic progress with interactive charts and real-time analytics.</p>
+        <a class="btn btn-large" href="/grade_tracker">View Progress</a>
+    </div>
+
+    <div class="card reveal delay-2">
+        <img class="card-image" src="{{ url_for('static', filename='images/edu-dashboard-2.svg') }}" alt="Library and books">
+        <h3>📚 Digital Library</h3>
+        <p>Access comprehensive study materials and textbooks across all subjects.</p>
+        <a class="btn btn-large" href="/syllabus">Browse Library</a>
+    </div>
+
+    <div class="card reveal">
+        <img class="card-image" src="{{ url_for('static', filename='images/edu-dashboard-3.svg') }}" alt="Quiz and notes on desk">
+        <h3>📝 Quiz Bank</h3>
+        <p>Test your knowledge with our extensive collection of practice quizzes.</p>
+        <a class="btn btn-large" href="/quiz">Start Quiz</a>
+    </div>
+
+    <div class="card reveal delay-1">
+        <img class="card-image" src="{{ url_for('static', filename='images/edu-dashboard-2.svg') }}" alt="AI helper visual">
+        <h3>🤖 AI Tutor</h3>
+        <p>Get 24/7 personalized learning support powered by advanced AI.</p>
+        <a class="btn btn-large" href="/ai_tutor">Ask AI Tutor</a>
+    </div>
+
+    <div class="card reveal delay-2">
+        <img class="card-image" src="{{ url_for('static', filename='images/edu-dashboard-3.svg') }}" alt="Flashcards on a desk">
+        <h3>🎴 Flashcards</h3>
+        <p>Study and memorize key concepts with interactive flashcards.</p>
+        <a class="btn btn-large" href="/flashcards">Start Learning</a>
+    </div>
+</div>
+{% endblock %}

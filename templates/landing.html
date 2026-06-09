@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}EduSync - Landing{% endblock %}
+{% block content %}
+<section class="landing-hero-shell reveal">
+  <div class="landing-hero-copy">
+    <span class="hero-badge">For Students, By Students</span>
+    <h1>Study smarter, track faster, learn in one place.</h1>
+    <p>EduSync brings tutoring, quizzes, flashcards, progress tracking, and study tools into one clean dashboard for students in Nepal.</p>
+    <div class="hero-actions">
+      <a class="btn btn-large" href="/sign-up">Sign Up</a>
+      <a class="btn btn-ghost-link" href="/sign-in">Login</a>
+      <a class="btn btn-ghost-link" href="/about">About</a>
+    </div>
+    <div class="hero-metrics hero-metrics--tight">
+      <div class="metric-card"><strong>For Nepal</strong><span>Simple tools for real school life</span></div>
+      <div class="metric-card"><strong>One dashboard</strong><span>Notes, progress, quizzes, and AI</span></div>
+      <div class="metric-card"><strong>Role based</strong><span>Teacher / Student / Parent</span></div>
+    </div>
+  </div>
+  <div class="landing-mosaic">
+    <img class="mosaic-main reveal delay-1" src="{{ url_for('static', filename='images/edu-hero-1.svg') }}" alt="Students studying with laptops and notebooks">
+    <img class="mosaic-a reveal delay-2" src="{{ url_for('static', filename='images/edu-hero-2.svg') }}" alt="Colorful books and papers on a study desk">
+    <img class="mosaic-b reveal" src="{{ url_for('static', filename='images/edu-hero-3.svg') }}" alt="Student reading beside a window">
+    <div class="mosaic-quote reveal delay-2">
+      <div class="mosaic-quote__label">EduSync</div>
+      <div class="mosaic-quote__text">Learn, revise, and keep moving.</div>
+    </div>
+  </div>
+</section>
+
+<section class="landing-strip reveal delay-2">
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>AI tutor</span><span>Past paper practice</span><span>Flashcards</span><span>Progress tracker</span><span>Digital library</span><span>Study streaks</span>
+      <span>AI tutor</span><span>Past paper practice</span><span>Flashcards</span><span>Progress tracker</span><span>Digital library</span><span>Study streaks</span>
+    </div>
+  </div>
+</section>
+
+<section class="landing-cards section-gap">
+  <article class="card glass-card reveal">
+    <img class="card-image card-image--wide" src="{{ url_for('static', filename='images/edu-hero-2.svg') }}" alt="Students discussing project work">
+    <h3>Made for school, coaching, and self-study</h3>
+    <p>Stay organized across every subject with tools that fit the way students in Nepal actually study.</p>
+  </article>
+  <article class="card glass-card reveal delay-1">
+    <img class="card-image card-image--wide" src="{{ url_for('static', filename='images/edu-hero-1.svg') }}" alt="Books and a warm study desk">
+    <h3>Warm paper vibe</h3>
+    <p>A calm, warm interface that feels closer to a notebook than a noisy app.</p>
+  </article>
+  <article class="card glass-card reveal delay-2">
+    <img class="card-image card-image--wide" src="{{ url_for('static', filename='images/edu-hero-3.svg') }}" alt="Laptop showing an online class">
+    <h3>AI first</h3>
+    <p>Get explanations, summaries, and quick help without leaving your study flow.</p>
+  </article>
+</section>
+
+<section class="landing-story section-gap reveal">
+  <div class="story-panel">
+    <div class="story-panel__media">
+      <img src="{{ url_for('static', filename='images/edu-hero-1.svg') }}" alt="Students collaborating in a classroom">
+    </div>
+    <div class="story-panel__copy">
+      <h2>Everything a student needs, in one place.</h2>
+      <p>Start here, sign in, and move into a dashboard that keeps your study tools, progress, and support together. Built for students in Nepal, not generic web traffic.</p>
+      <div class="mini-grid">
+        <div class="mini-grid__item"><strong>Fast setup</strong><span>sign in and start learning</span></div>
+        <div class="mini-grid__item"><strong>Nepal focus</strong><span>clear, practical, familiar</span></div>
+        <div class="mini-grid__item"><strong>Real progress</strong><span>track what you actually do</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

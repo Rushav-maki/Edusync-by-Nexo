@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Progress tracking illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#efe6dc"/>
+      <stop offset="100%" stop-color="#d8b08a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" rx="48" fill="url(#bg)"/>
+  <rect x="120" y="110" width="960" height="680" rx="36" fill="#fffaf4" opacity="0.94"/>
+  <rect x="180" y="180" width="320" height="540" rx="28" fill="#2f2730"/>
+  <rect x="560" y="180" width="390" height="210" rx="28" fill="#b8865a"/>
+  <rect x="560" y="430" width="390" height="290" rx="28" fill="#f5e7d8"/>
+  <rect x="220" y="240" width="220" height="24" rx="12" fill="#6cc2ff"/>
+  <rect x="220" y="290" width="180" height="24" rx="12" fill="#d8b08a"/>
+  <rect x="220" y="340" width="260" height="24" rx="12" fill="#f8d77a"/>
+  <circle cx="300" cy="530" r="100" fill="#b8865a" opacity="0.24"/>
+  <path d="M615 585h280" stroke="#b8865a" stroke-width="20" stroke-linecap="round"/>
+  <path d="M615 645h210" stroke="#d8b08a" stroke-width="20" stroke-linecap="round"/>
+  <path d="M615 705h160" stroke="#6cc2ff" stroke-width="20" stroke-linecap="round"/>
+</svg>

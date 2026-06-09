@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}EduSync{% endblock %}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <script src="{{ url_for('static', filename='js/ui.js') }}" defer></script>
+    {% if show_ai %}
+    <script src="{{ url_for('static', filename='js/ai_popup.js') }}" defer></script>
+    {% endif %}
+</head>
+<body class="page-root {% if public_page %}landing-page{% endif %}" data-theme="paper" data-public="{{ '1' if public_page else '0' }}">
+    <div class="app-shell">
+        <header class="site-header">
+            <div class="container header-inner">
+                <div class="brand">
+                    {% if not public_page %}
+                    <button class="btn-ghost menu-toggle" aria-label="Toggle menu">☰</button>
+                    {% endif %}
+                    <div class="brand-title">🎓 EduSync</div>
+                </div>
+                <div class="header-actions">
+                    {% if public_page %}
+                    <a class="btn-ghost auth-pill" href="/about">About</a>
+                    <a class="btn-ghost auth-pill" href="/contact">Contact</a>
+                    <a class="btn-ghost auth-pill" href="/sign-in">Sign In</a>
+                    <a class="btn auth-pill" href="/sign-up">Join Now</a>
+                    {% elif user_name %}
+                    <a class="btn-ghost auth-pill" href="/logout">Logout</a>
+                    {% else %}
+                    <a class="btn-ghost auth-pill" href="/sign-in">Sign In</a>
+                    {% endif %}
+                    <div class="calendar-streak small">
+                        🔥 <span id="streakCount">0</span>
+                    </div>
+                    <button id="themeToggle" class="btn theme-toggle-icon" aria-label="Toggle theme">◐</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container layout {% if public_page %}public-layout{% endif %}">
+            {% if not public_page %}
+            <nav class="sidebar" id="sidebar">
+                <ul class="nav-list">
+                    <li><a href="/">🏠 Home</a></li>
+                    <li><a href="/grade_tracker">📊 Grade Tracker</a></li>
+                    <li><a href="/syllabus">📚 Textbooks</a></li>
+                    <li><a href="/quiz">📝 Quiz Bank</a></li>
+                    <li><a href="/ai_tutor">🤖 AI Assistant</a></li>
+                    <li><a href="/flashcards">🎴 Flashcards</a></li>
+                    <li><a href="/connect">👥 Connect</a></li>
+                </ul>
+            </nav>
+            {% endif %}
+
+            <main class="main" id="main">
+                {% if user_name %}
+                <div class="floating-greeting" role="status" aria-live="polite">
+                    <div class="floating-greeting__eyebrow">Welcome back{% if user_role %}, {{ user_role }}{% endif %}</div>
+                    <div class="floating-greeting__title">Good Morning {{ user_name }}</div>
+                    <div class="floating-greeting__text">Your learning dashboard is ready with streaks, AI tools, quizzes, and progress tracking.</div>
+                </div>
+                {% endif %}
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+
+        <footer class="site-footer">
+            <div class="container">© {{ now.year }} EduSync — Learning for everyone.</div>
+        </footer>
+    </div>
+
+</body>
+</html>

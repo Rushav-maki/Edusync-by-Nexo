@@ -1,4 +1,12 @@
 document.addEventListener("DOMContentLoaded", function () {
+    const allowedPaths = ["/dashboard", "/grade_tracker", "/syllabus", "/quiz", "/ai_tutor", "/flashcards", "/connect"];
+    const currentPath = window.location.pathname.replace(/\/$/, "");
+    const isAllowedPage = allowedPaths.includes(currentPath);
+
+    if (!isAllowedPage) {
+        return;
+    }
+
     const aiButton = document.createElement("button");
     aiButton.innerHTML = "🤖";
     aiButton.id = "aiButton";

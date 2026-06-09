@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Books and notes illustration">
+  <defs>
+    <linearGradient id="bg2" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f6efe6"/>
+      <stop offset="100%" stop-color="#dcc0a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" rx="42" fill="url(#bg2)"/>
+  <rect x="110" y="130" width="340" height="560" rx="30" fill="#fffaf4"/>
+  <rect x="170" y="180" width="220" height="38" rx="19" fill="#b8865a"/>
+  <rect x="170" y="250" width="250" height="18" rx="9" fill="#d8b08a"/>
+  <rect x="170" y="295" width="230" height="18" rx="9" fill="#d8b08a"/>
+  <rect x="170" y="340" width="260" height="18" rx="9" fill="#d8b08a"/>
+  <rect x="170" y="430" width="190" height="18" rx="9" fill="#d8b08a"/>
+  <rect x="170" y="475" width="220" height="18" rx="9" fill="#d8b08a"/>
+  <rect x="520" y="170" width="250" height="540" rx="30" fill="#3a2f28"/>
+  <rect x="560" y="220" width="170" height="26" rx="13" fill="#6cc2ff" opacity="0.9"/>
+  <rect x="560" y="270" width="180" height="26" rx="13" fill="#6cc2ff" opacity="0.75"/>
+  <rect x="560" y="320" width="150" height="26" rx="13" fill="#6cc2ff" opacity="0.6"/>
+  <circle cx="260" cy="760" r="92" fill="#b8865a" opacity="0.2"/>
+  <circle cx="650" cy="740" r="72" fill="#fff" opacity="0.28"/>
+</svg>

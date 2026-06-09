@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}About EduSync{% endblock %}
+{% block content %}
+<div class="hero-actions" style="margin-top:0;">
+  <a class="btn-ghost-link" href="/">← Back to landing</a>
+  <a class="btn" href="/contact">Contact us</a>
+</div>
+<section class="page-hero reveal">
+  <span class="hero-badge">About EduSync</span>
+  <h1>Made to organize learning for Nepalese students.</h1>
+  <p>EduSync is an all-in-one AI-powered web application developed by Team Aksharians to solve scattered study resources and help students stay consistent, productive, and supported.</p>
+</section>
+
+<section class="content-grid section-gap">
+  <article class="card reveal">
+    <h3>Our Mission</h3>
+    <p>To create a single, interactive learning hub that combines study tools, AI support, quizzes, progress tracking, and digital content in one place.</p>
+  </article>
+  <article class="card reveal delay-1">
+    <h3>Project Objective</h3>
+    <p>Help students stay on track with their school life through an intelligent assistive platform that feels useful, fun, and personalized.</p>
+  </article>
+  <article class="card reveal delay-2">
+    <h3>Team Aksharians</h3>
+    <p>Suyesh, Rushav, Harshal, Shekhar, and Ansh built EduSync to make education more organized and more accessible.</p>
+  </article>
+</section>
+
+<section class="split-panel section-gap">
+  <div class="split-copy reveal">
+    <h2>What comes next</h2>
+    <p>Future plans include school collaborations across Nepal, native-language support, a mobile app, and a curriculum-based digital library with books and videos.</p>
+  </div>
+  <div class="split-image reveal delay-1">
+    <img src="{{ url_for('static', filename='images/edu-hero-1.svg') }}" alt="Students collaborating in a classroom">
+  </div>
+</section>
+{% endblock %}
